@@ -21,6 +21,10 @@ Komandos paleidžiamos **savo kompiuteryje** PowerShell lange, nebent nurodyta �
 | 2026-12-02 | Atliktas 2 bandymas su pilna žymių seka: ramybe → 5 suviai → detuve → ginklas off → ginklas on → stop. Laukiama kopijos į `data\gun\` ir analizės |
 | 2026-12-02 | **Ginklo protokolas iš dalies iššifruotas** (`docs/ginklo-protokolas.md`): `.139` = ginklo tinklo modulis; būsenos paketuose šoviniai ir šūvių skaitiklis, 105 B paketas = šūvis, ~120 Hz judesio telemetrija. `tools/pcap_tool.py gunevents` → `gun_events.csv` (2 bandymas: 18 šūvių) |
 | 2026-12-02 | Paruoštas VM vaizdo įrašymas `Admin/video-capture.ps1` (ffmpeg iš VDS aplanko, MKV) ir akinių įrašymo instrukcija (7 skyrius). Dar neišbandyta |
+| 2026-12-02 | PICO ekrano įrašymas per greituosius nustatymus nepavyko (failas neatsirado). **Veikia palaikius dešiniojo valdiklio fotoaparato mygtuką** (raudonas taškas). Toliau: patikrinti, ar įrašomas PBS transliuojamas V4 vaizdas |
+| 2026-12-02 | Bandymas su vaizdu: ginklas + VM video `C:\Temp\gun\20261202-151919` (15:19:19–15:22:10 VM laiku), V4 `TrackingRecordings\2026-12-02_15-18-59_HK416.csv`, akinių įrašas `ScreenRecording_2026.12.02-14.19.44.mp4` (H.264 1920×1920, **30 fps**, 123,1 s, 13:19:44–13:21:47 UTC). Akinių failo pavadinimas = įrašo pradžia akinių laiku (UTC+1), MP4 `creation_time` = pabaiga (UTC). TrackingRecordings nukopijuoti į `data\sr_tracking\` |
+| 2026-12-02 | **VM vaizdo įrašymas veikia:** `gun\20261202-151919\video_vm.mkv` 1920×1080, 59 fps, 1 išmestas kadras, ~23 Mbit/s, 13:19:29,6–13:22:03 UTC (dengia akinių įrašą). 2 pora be ginklo: VM `C:\Temp\video\20261202-154500` + akiniai `ScreenRecording_2026.12.02-14.45.31.mp4` (13:45:31–13:48:15 UTC). `video-capture.ps1` pataisytas: `ffmpeg_vm.log` dabar paprastas tekstas (buvo UTF-16), skriptą įkelti iš naujo |
+| 2026-12-02 | `video_vm.mkv` negalima prasukti: priverstinai nutrauktas ffmpeg neįrašo indekso (Cues) ir trukmės. `video-capture.ps1 -Action stop` dabar perpakuoja į `video_vm.mp4` (`-c copy`, be perkodavimo). Esami įrašai perpakuojami lokaliai |
 
 ## Testo sesijos tvarka (santrauka)
 
@@ -434,6 +438,8 @@ Rizikos, kurias tikrinsime pirmame bandyme:
 - `scrcpy --no-audio --record video_hmd.mkv` (laikas pagal nešiojamo kompiuterio laikrodį).
 - **Ne per Wi-Fi**, kad nekonkuruotų su PBS srautu.
 
+PICO įrašas yra **vienos akies** vaizdas (1920×1920, 30 fps). Akies pasirinkimo nustatymas nerastas; tikėtina kairė, reikia patikrinti. Nustatymai: Settings → General → Screen Mirroring, Recording, and Screenshots (patikrinti, ar yra akies, raiškos ir fps parinktys). Patikrinimas: taikiklyje nusitaikyti kaire akimi į taikinio centrą ir palaikyti 3 s; jei įraše taikiklis sutampa su centru, įrašoma kairė akis.
+
 Abiem atvejais akinių įrašymas šiek tiek apkrauna akinius (įvertinsime lyginant su įrašu be jo).
 
 Akinių įrašo perkėlimas į kompiuterį:
@@ -446,7 +452,124 @@ Akinių įrašo perkėlimas į kompiuterį:
 
 Belaidžio adb vartotojiškuose PICO nėra (žr. `cloud-atlas/vr-metrics-exporter/context.md`), todėl `scrcpy` ir adb reikia laido.
 
-### Bandymo tvarka su vaizdu
+### A. Greitas VM vaizdo patikrinimas (~30 s, be ginklo)
+
+Tikslas: ar ffmpeg pasileidžia Maia sesijoje ir ar V4 vaizdas **ne juodas**. PBS ir V4 jau veikia.
+
+```powershell
+# Savo kompiuteryje
+Copy-Item C:\Code\Tyrimai\Admin\video-capture.ps1 -Destination C:\Temp\admin\ -ToSession $s
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action start }
+# laukti ~20 s; akiniuose pajudėti, kad vaizdas keistųsi
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action stop }
+Invoke-Command -Session $s { Get-ChildItem C:\Temp\video -Recurse | Select-Object FullName, Length }
+# parsisiųsti (pakeisti <aplankas> į rodomą pavadinimą)
+Copy-Item C:\Temp\video\<aplankas> -Destination C:\Code\Tyrimai\ShootingRange\data\video\ -Recurse -FromSession $s
+```
+
+Tikrinti: `video_vm.mkv` dydis > 0 ir atsidaro (VLC / Media Player), vaizde V4, ne juodas ekranas; `ffmpeg_vm.log` be klaidų.
+Jei `ffmpeg nepasileido`: atsiųsti `ffmpeg_vm.log` ir `Invoke-Command -Session $s { query user }` išvestį.
+
+### B. Paprastas bandymas su vaizdu (be rankinių žymių)
+
+Dėmesys vaizdui: kas vyksta, nustatys CV iš vaizdo. Ginklo paketai įrašomi kaip **tikrieji šūviai**, kad būtų galima patikrinti CV (žymės `video_start`/`video_stop` įrašomos automatiškai).
+
+**Laikas.** Ginklo paketai ir VM vaizdas naudoja tą patį VM laikrodį (`video_vm_start_utc.txt`). Akinių įrašas turi tik apytikslį laiką: failo pavadinimą arba sukūrimo laiką, o akinių laikrodis gali skirtis nuo VM per šimtus ms ar sekundes. Todėl akinių vaizdas sulygiuojamas **pagal šūvius**:
+- **sinchronizavimo šūvis pradžioje:** vienas pavienis šūvis po ~5 s ramybės. Jis matomas ginklo pakete (ms tikslumu), VM vaizde ir akinių vaizde, todėl duoda poslinkį;
+- **sinchronizavimo šūvis pabaigoje:** dar vienas pavienis šūvis po ~5 s ramybės. Jis parodo, ar laikrodžiai nenuslinko per įrašą;
+- likę šūviai patikrina sulygiavimą.
+
+**Eiliškumas.** Akinių įrašymas pradedamas **pirmas** ir sustabdomas **paskutinis**, kad apimtų visą įrašą.
+
+| # | Veiksmas | Kur |
+|---|---|---|
+| 1 | PBS paleistas, akiniai prijungti, V4 veikia, ginklas įjungtas ir prisijungęs. Akiniuose išjungtas dvigubo bakstelėjimo passthrough | VM / akiniai |
+| 2 | **V4: Settings → PICO → Record Tracking įjungti → Save** | akiniai (V4 meniu) |
+| 3 | **Akiniuose pradėti ekrano įrašymą** (dešiniojo valdiklio fotoaparato mygtuką **palaikyti**; trumpas paspaudimas = tik ekrano nuotrauka; arba greitieji nustatymai → Record). Įrašant **viršuje dešinėje raudonas taškas**; sustabdyti dar kartą palaikius. Failai: `Movies/ScreenRecording` arba „File Manager“. Nustatymai (neišbandyta): **Camera išjungta** (be realaus pasaulio kameros vaizdo), **Uninterrupted capture įjungta** (kad įrašymas nesustotų). Pasižymėti laikrodžio laiką | akiniai |
+| 4 | `gun-capture.ps1 -Action start` | savo PC → VM |
+| 5 | `video-capture.ps1 -Action start` (laukti žalio „Video įrašymas pradėtas“) | savo PC → VM |
+| 6 | ~5 s ramybės → **1 pavienis sinchronizavimo šūvis** | akiniai + ginklas |
+| 7 | ~2–3 min. laisvai: ramybė, pavieniai šūviai, serijos, dėtuvės keitimas, dairymasis | akiniai + ginklas |
+| 8 | ~5 s ramybės → **1 pavienis sinchronizavimo šūvis** | akiniai + ginklas |
+| 9 | `video-capture.ps1 -Action stop` | savo PC → VM |
+| 10 | `gun-capture.ps1 -Action stop` | savo PC → VM |
+| 11 | **Akiniuose sustabdyti įrašymą** | akiniai |
+| 12 | **V4: Settings → PICO → Record Tracking išjungti → Save** | akiniai (V4 meniu) |
+| 13 | Parsisiųsti VM aplanką ir `TrackingRecordings`; akinių įrašą per USB → `video_hmd.mp4` tame pačiame aplanke, originalų failo pavadinimą užrašyti į `video_hmd_info.txt` | savo PC |
+| 14 | `TrackingRecordings` nusiųsti SR kūrėjui (Fire Hold derinimui) | |
+
+```powershell
+# Savo kompiuteryje. Prieš tai: V4 Record Tracking įjungtas (2), akiniuose pradėtas ekrano įrašymas (3)
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action start }
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action start }
+# 5 s ramybės -> 1 šūvis; 2-3 min. laisvai; 5 s ramybės -> 1 šūvis
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action stop }
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action stop }
+# akiniuose sustabdyti įrašymą; V4 Record Tracking išjungti -> Save
+Copy-Item C:\Temp\gun\<aplankas> -Destination C:\Code\Tyrimai\ShootingRange\data\gun\ -Recurse -FromSession $s
+Invoke-Command -Session $s { Get-ChildItem "C:\experiences\VRShootingRange-V4\installed_game\ShootingRange\QBTechnologies\TrackingRecordings" | Select-Object Name, Length, LastWriteTime }
+Copy-Item "C:\experiences\VRShootingRange-V4\installed_game\ShootingRange\QBTechnologies\TrackingRecordings" -Destination C:\Code\Tyrimai\ShootingRange\data\gun\<aplankas>\ -Recurse -FromSession $s
+# akinių įrašą per USB nukopijuoti į data\gun\<aplankas>\video_hmd.mp4
+```
+
+Pirmame bandyme patikrinti akinių įrašą:
+- ar jame matomas **PBS transliuojamas V4 vaizdas**, ne juodas ekranas ar tik sistemos meniu;
+- skiriamoji geba ir fps (jei PICO įrašymo nustatymuose galima, rinktis didžiausią fps);
+- ar įrašymas nesukelia strigimų akiniuose.
+
+### V4 „Record Tracking“ (SR komandos prašymas)
+
+Tai **V4 žaidimo vidinis** sekimo įrašas (ne PICO ekrano įrašymas). SR kūrėjas jį naudoja ginklo „Fire Hold“ nustatymui derinti; mums tai papildomas žaidimo duomenų šaltinis su laiko žymomis.
+
+Įjungimas, išjungimas ir parsisiuntimas įtraukti į B bandymą (2, 12, 13 žingsniai). Kelias `<root>/QBTechnologies/TrackingRecordings/` laikomas V4 diegimo aplanku, nes ten yra `QBTechnologies\QBTSavedData.json` (nepatikrinta).
+
+Jei aplanko ten nėra, ieškoti: `Invoke-Command -Session $s { Get-ChildItem C:\experiences\VRShootingRange-V4, C:\Users\Maia\AppData\LocalLow\QBTechnologies -Recurse -Directory -Filter TrackingRecordings }`.
+
+Akiniuose verta išjungti **dvigubo bakstelėjimo passthrough** (PICO nustatymai), nes šautuvas atsitrenkęs į akinius jį įjungia (SR kūrėjo pastaba).
+
+### Duomenų parsisiuntimas po bandymo (VM vaizdas, ginklas, V4 TrackingRecordings)
+
+**Paprasčiausia: `Admin/fetch-data.ps1`** (savo kompiuteryje, ne VM viduje). Parsisiunčia viską, ko dar nėra lokaliai: `C:\Temp\gun\*` → `data\gun\`, `C:\Temp\video\*` → `data\video\vm\`, nauji `TrackingRecordings` → `data\sr_tracking\`, V4 `Player.log` + `QBTSavedData.json` → `data\sr_logs\<data-laikas>\`. Jau esančių neperrašo, vykstančio įrašo nekopijuoja.
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass -Force                              # kartą šiame lange (ne "powershell -ExecutionPolicy ...": naujas procesas nemato $s)
+& C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s -List                      # tik parodyti, kas bus kopijuojama (su MB)
+& C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s                            # kopijuoti
+& C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s -Skip 20261202-150211      # praleisti didelį aplanką
+```
+
+Jei kopijuojant `gpu.csv`/`net.csv` užrakinti („being used by another process“): liko veikiantys `nvidia-smi`/`typeperf` nuo nesustabdyto įrašo. Sustabdyti ir nukopijuoti iš naujo (nuo 2026-12-02 `gun-capture.ps1` juos stabdo automatiškai per `start` ir `stop`):
+
+```powershell
+Invoke-Command -Session $s { Get-CimInstance Win32_Process -Filter "Name='nvidia-smi.exe' OR Name='typeperf.exe'" | Select-Object ProcessId, Name, CommandLine | Format-List }
+Invoke-Command -Session $s { Get-CimInstance Win32_Process -Filter "Name='nvidia-smi.exe' OR Name='typeperf.exe'" | Where-Object { $_.CommandLine -like "*C:\Temp\gun*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force } }
+Copy-Item C:\Temp\gun\<aplankas>\gpu.csv, C:\Temp\gun\<aplankas>\net.csv -Destination C:\Code\Tyrimai\ShootingRange\data\gun\<aplankas>\ -FromSession $s
+```
+
+Akinių įrašai perkeliami atskirai per USB → `data\video\akiniai\` (suporuojama pagal MP4 laiką).
+
+Rankiniu būdu (tas pats, atskiromis komandomis):
+
+V4 pats įrašo sekimo duomenis į `...\ShootingRange\QBTechnologies\TrackingRecordings` (formatas dar netirtas).
+
+```powershell
+# Savo kompiuteryje
+# 1. Kokie aplankai ir failai yra (paskutinis = šio bandymo)
+Invoke-Command -Session $s { Get-ChildItem C:\Temp\gun, C:\Temp\video -Directory -EA SilentlyContinue | Sort-Object LastWriteTime | Select-Object FullName, LastWriteTime }
+Invoke-Command -Session $s { Get-ChildItem C:\Temp\gun\<aplankas> | Select-Object Name, Length }
+Invoke-Command -Session $s { Get-ChildItem "C:\experiences\VRShootingRange-V4\installed_game\ShootingRange\QBTechnologies\TrackingRecordings" -Recurse | Select-Object FullName, Length, LastWriteTime }
+
+# 2. Parsisiųsti (pakeisti <aplankas>)
+$d = "<aplankas>"
+Copy-Item "C:\Temp\gun\$d" -Destination C:\Code\Tyrimai\ShootingRange\data\gun\ -Recurse -FromSession $s
+Copy-Item "C:\experiences\VRShootingRange-V4\installed_game\ShootingRange\QBTechnologies\TrackingRecordings\*" -Destination C:\Code\Tyrimai\ShootingRange\data\sr_tracking\ -FromSession $s
+```
+
+`TrackingRecordings`: kiekvienam V4 šaudymo raundui `yyyy-MM-dd_HH-mm-ss_HK416.csv` + `_summary.txt` (2026-12-02: 5 poros, ~19 MB). Kopijuojami visi į `data\sr_tracking\` (prieš tai `New-Item -ItemType Directory -Force C:\Code\Tyrimai\ShootingRange\data\sr_tracking`); su bandymu siejama pagal laiką.
+
+Jei `video_vm.mkv` nėra ginklo aplanke (video buvo paleistas be `gun-capture`), jis yra `C:\Temp\video\<aplankas>`. Akinių įrašas → `data\gun\<aplankas>\video_hmd.mp4`.
+
+### C. Bandymas su žymėmis (vėliau, jei reikės)
 
 1. PBS paleistas, akiniai prijungti, ginklas **įjungtas ir prisijungęs**.
 2. Akiniuose pradėti ekrano įrašymą.
@@ -454,6 +577,23 @@ Belaidžio adb vartotojiškuose PICO nėra (žr. `cloud-atlas/vr-metrics-exporte
 4. V4 paleistas → žymės ir veiksmai: `ramybe` (20 s), `pavienis` (3 šūviai), `detuve`, `serija` (2 paspaudimai).
 5. `video-capture.ps1 -Action stop` → `gun-capture.ps1 -Action stop`. Akiniuose sustabdyti įrašymą.
 6. Parsisiųsti aplanką ir įdėti akinių įrašą į jį (`video_hmd.mp4`).
+
+```powershell
+# Savo kompiuteryje (PBS veikia, akiniai prijungti, ginklas įjungtas; akiniuose įrašymas pradėtas)
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action start }
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action start }
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action mark -Note "V4 paleistas" }
+Invoke-Command -Session $s { Start-AsMaia "C:\experiences\VRShootingRange-V4\installed_game\ShootingRange\QBTechnologies-ShootingRange.exe" "RunV4" }   # jei dar nepaleistas
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action mark -Note "ramybe" }     # 20 s nieko nedaryti
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action mark -Note "pavienis" }   # 3 pavieniai šūviai
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action mark -Note "detuve" }     # pakeisti dėtuvę
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action mark -Note "serija" }     # 2 paspaudimai serijos režimu
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action stop }
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action stop }
+# akiniuose sustabdyti įrašymą
+Copy-Item C:\Temp\gun\<aplankas> -Destination C:\Code\Tyrimai\ShootingRange\data\gun\ -Recurse -FromSession $s
+# akinių įrašą per USB nukopijuoti į data\gun\<aplankas>\video_hmd.mp4
+```
 
 ## 8. Žinomi spąstai
 

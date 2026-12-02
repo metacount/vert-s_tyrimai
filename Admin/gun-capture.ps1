@@ -44,12 +44,20 @@ function Write-State([string]$path) {
   } *>&1 | Out-File $path -Encoding utf8 -Width 300
 }
 
+# Sustabdo nvidia-smi / typeperf, kurie rašo į C:\Temp\gun (likę nuo anksčiau nesustabdyto įrašo)
+function Stop-Orphans {
+  Get-CimInstance Win32_Process -Filter "Name='nvidia-smi.exe' OR Name='typeperf.exe'" |
+    Where-Object { $_.CommandLine -like "*$root*" } |
+    ForEach-Object { Write-Host "Stabdomas likęs procesas $($_.Name) PID $($_.ProcessId)"; Stop-Process -Id $_.ProcessId -Force -EA SilentlyContinue }
+}
+
 switch ($Action) {
   "start" {
     if (Test-Path $currentFile) {
       Write-Host "Įrašymas jau vyksta: $(Get-Content $currentFile). Pirmiausia: -Action stop" -ForegroundColor Yellow
       return
     }
+    Stop-Orphans
     $dir = Join-Path $root (Get-Date -Format "yyyyMMdd-HHmmss")
     New-Item -ItemType Directory -Force $dir | Out-Null
     Set-Content $currentFile $dir -Encoding utf8
@@ -92,6 +100,7 @@ switch ($Action) {
     if (Test-Path $pidFile) {
       (Get-Content $pidFile) -split "," | Where-Object { $_ } | ForEach-Object { Stop-Process -Id ([int]$_) -Force -EA SilentlyContinue }
     }
+    Stop-Orphans
     Write-State (Join-Path $dir "state-stop.txt")
 
     $etl = Join-Path $dir "gun.etl"

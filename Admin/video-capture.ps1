@@ -54,8 +54,11 @@ switch ($Action) {
   "worker" {
     # Vykdoma Maia sesijoje
     Set-Content (Join-Path $Out "video_vm_start_utc.txt") (Get-UtcMs) -Encoding ascii
-    & $FFmpeg -hide_banner -y -f gdigrab -framerate $Fps -draw_mouse 0 -i desktop `
-      -c:v $Encoder -preset p1 -b:v $Bitrate -g $Fps (Join-Path $Out "video_vm.mkv") 2> (Join-Path $Out "ffmpeg_vm.log")
+    # Start-Process, kad log'as būtų paprastas tekstas (PS 5.1 "2>" rašo UTF-16 su klaidų antraštėmis)
+    $ffArgs = "-hide_banner -y -f gdigrab -framerate $Fps -draw_mouse 0 -i desktop " +
+              "-c:v $Encoder -preset p1 -b:v $Bitrate -g $Fps `"$(Join-Path $Out 'video_vm.mkv')`""
+    Start-Process -FilePath $FFmpeg -ArgumentList $ffArgs -NoNewWindow -Wait `
+      -RedirectStandardError (Join-Path $Out "ffmpeg_vm.log")
   }
 
   "stop" {
@@ -67,6 +70,14 @@ switch ($Action) {
     if ($dir) {
       $markers = Join-Path $dir "markers.csv"
       if (Test-Path $markers) { "$(Get-UtcMs),video_stop" | Add-Content $markers -Encoding utf8 }
+      # ffmpeg nutraukiamas priverstinai, todėl MKV neturi indekso (negalima prasukti).
+      # Perpakuojama į MP4 be perkodavimo: atsiranda trukmė ir prasukimas. MKV paliekamas.
+      $mkv = Join-Path $dir "video_vm.mkv"
+      if (Test-Path $mkv) {
+        Start-Sleep 1
+        Start-Process -FilePath $FFmpeg -NoNewWindow -Wait -RedirectStandardError (Join-Path $dir "ffmpeg_remux.log") `
+          -ArgumentList "-hide_banner -y -i `"$mkv`" -c copy -movflags +faststart `"$(Join-Path $dir 'video_vm.mp4')`""
+      }
       Get-ChildItem $dir -Filter "*vm*" | Select-Object Name, Length | Format-Table -AutoSize
       Write-Host "Video sustabdytas: $dir" -ForegroundColor Green
     }
