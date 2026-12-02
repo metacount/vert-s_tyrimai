@@ -1,0 +1,42 @@
+Start-Service WinRM
+Set-Item WSMan:\localhost\Client\TrustedHosts -Value "172.16.43.175" -Concatenate -Force
+Get-Item WSMan:\localhost\Client\TrustedHosts      # patikrinti
+
+powershell -ExecutionPolicy Bypass -File C:\Code\Tyrimai\Admin\enter-vm.ps1
+
+#Enter-PSSession -ComputerName 172.16.43.175 -Credential (Get-Credential)
+
+
+$s = New-PSSession -ComputerName 172.16.43.175 -Credential (Get-Credential)
+
+Copy-Item C:\Code\Tyrimai\Admin\vm-inventory.ps1 -Destination C:\Documents\Temp\admin\ -ToSession $s
+Enter-PSSession $s
+
+Copy-Item C:\Temp\vm-inventory.txt -Destination C:\Code\Tyrimai\Admin\ -FromSession $s 
+
+-----
+Invoke-Command -Session $s { New-Item -ItemType Directory -Force C:\Temp\admin | Out-Null }
+Copy-Item C:\Code\Tyrimai\Admin\sr-inspect.ps1 -Destination C:\Temp\admin\ -ToSession $s
+Invoke-Command -Session $s { Set-ExecutionPolicy -Scope Process Bypass -Force; & C:\Temp\admin\sr-inspect.ps1 }
+Copy-Item C:\Temp\sr-inspect.txt -Destination C:\Code\Tyrimai\ShootingRange\data\sr_inspect.txt -FromSession $s
+
+
+
+Copy-Item C:\Code\Tyrimai\Admin\gun-capture.ps1 -Destination C:\Temp\admin\ -ToSession $s
+
+# 1. Pradėti įrašymą (ginklas įjungtas, V4 dar galima nepaleisti)
+Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action start }
+
+--------------------------
+
+
+function Start-AsMaia([string]$Exe, [string]$Name = "RunAsMaia") {
+  $a = New-ScheduledTaskAction -Execute $Exe -WorkingDirectory (Split-Path $Exe)
+  $p = New-ScheduledTaskPrincipal -UserId "Maia" -LogonType Interactive
+  Register-ScheduledTask -TaskName $Name -Action $a -Principal $p -Force | Out-Null
+  Start-ScheduledTask -TaskName $Name
+}
+
+Start-AsMaia "C:\experiences\VRShootingRange-V4\BusinessStreaming-v2.2.0-win32-x64.exe" "RunPBS"
+
+

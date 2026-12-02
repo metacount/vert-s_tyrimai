@@ -1,0 +1,537 @@
+﻿=== Sistema ===
+maia-2001
+
+
+Caption     : Microsoft Windows 10 Pro
+Version     : 10.0.19045
+BuildNumber : 19045
+
+
+
+=== GPU ===
+
+Name                              DriverVersion
+----                              -------------
+Virtual Display Driver            11.30.4.434  
+Meta Virtual Monitor              5.3.57.114   
+SudoMaker Virtual Display Adapter 1.10.9.289   
+Virtual Desktop Monitor           13.50.53.699 
+NVIDIA GeForce RTX 4070 Ti SUPER  32.0.15.6636 
+
+
+name, driver_version, memory.total [MiB], encoder.stats.sessionCount
+NVIDIA GeForce RTX 4070 Ti SUPER, 566.36, 16376 MiB, 0
+=== Programos ===
+
+DisplayName                        DisplayVersion
+-----------                        --------------
+Apollo                             0.4.6         
+NVIDIA Graphics Driver 566.36      566.36        
+Steam                              2.10.91.91    
+SteamVR                                          
+Steamworks Common Redistributables               
+Virtual Desktop Service            1.18.57       
+Virtual Desktop Streamer           1.34.18       
+
+
+=== Paslaugos ===
+
+Name                        Status StartType
+----                        ------ ---------
+ApolloService              Running Automatic
+LanmanWorkstation          Running Automatic
+Station-Agent              Running Automatic
+VirtualDesktop.Service.exe Running Automatic
+
+
+=== Veikiantys VR procesai ===
+
+Name                     Id Path                                                             
+----                     -- ----                                                             
+station-agent          3776 C:\Station-Agent\station-agent.exe                               
+steam                  1940 C:\Program Files (x86)\Steam\steam.exe                           
+steamservice           9224 C:\Program Files (x86)\Common Files\Steam\steamservice.exe       
+steamwebhelper         6064 C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+steamwebhelper         8280 C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+steamwebhelper         9272 C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+steamwebhelper         9544 C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+steamwebhelper         9556 C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+steamwebhelper         9620 C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+steamwebhelper         9800 C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+VirtualDesktop.Service 3740 C:\Program Files\Virtual Desktop\VirtualDesktop.Service.exe      
+
+
+=== OpenXR runtime ===
+C:\Program Files\Virtual Desktop Streamer\OpenXR\virtualdesktop-openxr.json
+=== Steam / SteamVR ===
+SteamPath: c:/program files (x86)/steam
+SteamVR katalogas yra: True
+1796083047
+--- openvrpaths.vrpath ---
+{
+	"config" : 
+	[
+		"C:\\Users\\Maia\\AppData\\Local\\openvr\\config"
+	],
+	"external_drivers" : 
+	[
+		"C:\\Program Files\\Virtual Desktop Streamer\\OpenVRDriver"
+	],
+	"jsonid" : "vrpathreg",
+	"log" : 
+	[
+		"C:\\Users\\Maia\\AppData\\Local\\openvr\\logs"
+	],
+	"runtime" : 
+	[
+		"C:\\Program Files (x86)\\Steam\\steamapps\\common\\SteamVR",
+		"C:\\Program Files (x86)\\SteamVR\\Updater\\App\\SteamVR"
+	],
+	"version" : 1
+}
+--- SteamVR tvarkyklės ---
+
+Name            
+----            
+frame_controller
+frame_hmd       
+gamepad         
+htc             
+indexcontroller 
+indexhmd        
+lighthouse      
+null            
+oculus          
+oculus_legacy   
+prism           
+tundra_labs     
+vrlink          
+--- steamvr.vrsettings ---
+=== VDS nustatymai ===
+{
+    "AutoAdjustBitrate":  false,
+    "StartWithWindows":  false,
+    "StartMinimizedInTray":  true,
+    "AutoSelectMicrophone":  false,
+    "UseTouchInput":  false,
+    "ShowPairingRequests":  false,
+    "PreferredCodec":  11,
+    "DeviceName":  "Meta Quest 3",
+    "CodecName":  "AV1 10-bit",
+    "VideosRootPath":  "C:\\Users\\Maia\\Videos\\",
+    "LastConnectDate":  "2026-05-15T00:00:00Z",
+    "OpenXRRuntime":  2,
+    "MonitorCount":  1,
+    "DontWarnApps":  [
+
+                     ]
+}
+=== VDS failai ===
+--- C:\ProgramData\Virtual Desktop ---
+
+
+
+FullName                                                                    Length LastWriteTime      
+--------                                                                    ------ -------------      
+C:\ProgramData\Virtual Desktop\OpenXR.log                                      847 2026-05-15 13:28:55
+C:\ProgramData\Virtual Desktop\ServiceLog.txt                                  384 2025-11-26 12:37:50
+C:\ProgramData\Virtual Desktop\StreamerLog.txt                                4584 2026-05-01 01:33:33
+C:\ProgramData\Virtual Desktop\StreamerSettings.json                          2491 2026-07-16 11:43:27
+C:\ProgramData\Virtual Desktop\StreamerSettings.json.backup.20250917-172409    504 2025-09-17 17:24:01
+C:\ProgramData\Virtual Desktop\updates.aiu                                     526 2026-05-15 13:23:24
+
+
+--- C:\Users\Maia\AppData\Roaming\Virtual Desktop ---
+
+FullName                                                        Length LastWriteTime      
+--------                                                        ------ -------------      
+C:\Users\Maia\AppData\Roaming\Virtual Desktop\GameSettings.json     85 2026-05-15 16:17:15
+
+
+--- C:\Program Files\Virtual Desktop Streamer ---
+
+FullName                                                                                                                                                    Length LastWriteTime      
+--------                                                                                                                                                    ------ -------------      
+C:\Program Files\Virtual Desktop Streamer\avcodec-61.dll                                                                                                  57944064 2025-03-26 20:06:43
+C:\Program Files\Virtual Desktop Streamer\avdevice-61.dll                                                                                                  5196288 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\avfilter-10.dll                                                                                                 23285760 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\avformat-61.dll                                                                                                 19496960 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\avutil-59.dll                                                                                                    2772992 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\ffmpeg.exe                                                                                                        442880 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\ffprobe.exe                                                                                                       212992 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\libVirtualDesktopAMF.dll                                                                                          203704 2026-04-09 08:04:32
+C:\Program Files\Virtual Desktop Streamer\libVirtualDesktopNet.dll                                                                                          135608 2026-04-09 08:04:29
+C:\Program Files\Virtual Desktop Streamer\Microsoft.Win32.Registry.dll                                                                                       26496 2020-10-19 21:37:20
+C:\Program Files\Virtual Desktop Streamer\openxr-oculus-compatibility.dll                                                                                   216504 2026-04-09 08:14:43
+C:\Program Files\Virtual Desktop Streamer\openxr-oculus-compatibility.json                                                                                     496 2025-10-17 08:04:37
+C:\Program Files\Virtual Desktop Streamer\swresample-5.dll                                                                                                  658432 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\swscale-8.dll                                                                                                     662016 2025-03-26 20:06:42
+C:\Program Files\Virtual Desktop Streamer\Updater.exe                                                                                                      1385912 2026-04-09 08:45:24
+C:\Program Files\Virtual Desktop Streamer\Updater.ini                                                                                                          441 2026-05-15 13:22:15
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Injector32.dll                                                                                     112568 2026-04-09 08:14:48
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Injector64.dll                                                                                     136120 2026-04-09 08:14:25
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.LibOVRRT32_1.dll                                                                                   283064 2026-04-09 08:14:54
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.LibOVRRT64_1.dll                                                                                   320440 2026-04-09 08:15:00
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Service.msi                                                                                       7775232 2026-04-09 08:34:36
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Setup.exe                                                                                         4773304 2026-04-09 08:04:55
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Shell.Native.dll                                                                                   215992 2026-04-09 08:04:30
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Streamer.exe                                                                                     22579640 2026-04-09 08:06:52
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Streamer.exe - Shortcut.lnk                                                                          1659 2025-12-03 19:30:25
+C:\Program Files\Virtual Desktop Streamer\VirtualDesktop.Streamer.VisualElementsManifest.xml                                                                   252 2026-04-09 08:45:02
+C:\Program Files\Virtual Desktop Streamer\Xceed.Wpf.Toolkit.dll                                                                                            1086976 2025-01-30 00:46:16
+C:\Program Files\Virtual Desktop Streamer\yt-dlp.exe                                                                                                      19291044 2025-03-26 20:06:43
+C:\Program Files\Virtual Desktop Streamer\AudioDriver\package.cer                                                                                             1502 2025-01-30 00:47:40
+C:\Program Files\Virtual Desktop Streamer\AudioDriver\Arm64\vdvad.cat                                                                                        11796 2025-01-30 00:47:40
+C:\Program Files\Virtual Desktop Streamer\AudioDriver\Arm64\vdvad.inf                                                                                         4388 2025-01-30 00:47:40
+C:\Program Files\Virtual Desktop Streamer\AudioDriver\Arm64\vdvad.sys                                                                                        41016 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\AudioDriver\x64\vdvad.cat                                                                                          11681 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\AudioDriver\x64\vdvad.inf                                                                                           4517 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\AudioDriver\x64\vdvad.sys                                                                                          44936 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\Effects\Fovea.tkb                                                                                                   2522 2026-03-21 15:50:08
+C:\Program Files\Virtual Desktop Streamer\Effects\Foveation.tkb                                                                                               3482 2026-03-21 15:50:08
+C:\Program Files\Virtual Desktop Streamer\Effects\Sharpening.tkb                                                                                              2927 2026-04-07 22:36:54
+C:\Program Files\Virtual Desktop Streamer\Effects\Supersample.tkb                                                                                             1495 2025-03-05 20:24:02
+C:\Program Files\Virtual Desktop Streamer\GamepadDriver\Arm64\vdvge.cat                                                                                      11910 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\GamepadDriver\Arm64\vdvge.inf                                                                                       1558 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\GamepadDriver\Arm64\vdvge.sys                                                                                      75944 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\GamepadDriver\x64\vdvge.cat                                                                                        11847 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\GamepadDriver\x64\vdvge.inf                                                                                         1558 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\GamepadDriver\x64\vdvge.sys                                                                                        75832 2025-01-30 00:47:41
+C:\Program Files\Virtual Desktop Streamer\Licenses\CSCore.txt                                                                                                 2868 2025-01-30 00:45:20
+C:\Program Files\Virtual Desktop Streamer\Licenses\FFmpeg.txt                                                                                                35823 2025-01-30 00:45:20
+C:\Program Files\Virtual Desktop Streamer\Licenses\MinHook.txt                                                                                                4443 2020-01-25 23:08:41
+C:\Program Files\Virtual Desktop Streamer\Licenses\Newtonsoft.Json.txt                                                                                        1104 2025-01-30 00:45:20
+C:\Program Files\Virtual Desktop Streamer\Licenses\SharpDX.txt                                                                                                1093 2025-01-30 00:45:20
+C:\Program Files\Virtual Desktop Streamer\Licenses\SteamKit.txt                                                                                              73637 2020-01-20 21:21:04
+C:\Program Files\Virtual Desktop Streamer\Licenses\VDXR.txt                                                                                                   1098 2023-10-18 17:33:26
+C:\Program Files\Virtual Desktop Streamer\Licenses\ViGEm.txt                                                                                                  1104 2018-11-12 20:38:53
+C:\Program Files\Virtual Desktop Streamer\Licenses\WindowsAPICodePack.txt                                                                                     8130 2025-01-30 00:45:20
+C:\Program Files\Virtual Desktop Streamer\Licenses\WPFToolkit.txt                                                                                             2672 2025-01-30 00:45:20
+C:\Program Files\Virtual Desktop Streamer\Licenses\Xenko.txt                                                                                                  1210 2018-08-08 01:49:19
+C:\Program Files\Virtual Desktop Streamer\MonitorDriver\Arm64\vdvmd.cat                                                                                      11960 2025-01-30 00:47:42
+C:\Program Files\Virtual Desktop Streamer\MonitorDriver\Arm64\vdvmd.dll                                                                                      68144 2025-01-30 00:47:42
+C:\Program Files\Virtual Desktop Streamer\MonitorDriver\Arm64\vdvmd.inf                                                                                       4054 2025-01-30 00:47:42
+C:\Program Files\Virtual Desktop Streamer\MonitorDriver\x64\vdvmd.cat                                                                                        12004 2025-01-30 00:47:42
+C:\Program Files\Virtual Desktop Streamer\MonitorDriver\x64\vdvmd.dll                                                                                        75320 2025-01-30 00:47:42
+C:\Program Files\Virtual Desktop Streamer\MonitorDriver\x64\vdvmd.inf                                                                                         4056 2025-01-30 00:47:42
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\driver.vrdrivermanifest                                                                                 127 2025-12-15 19:40:14
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\bin\win64\driver_VirtualDesktop.dll                                                                  674232 2026-04-09 08:04:34
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\handtracking_left.svg                                                                  2924 2025-12-15 19:47:20
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\handtracking_right.svg                                                                 2922 2025-12-15 19:47:20
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\left_hand_status_error.png                                                             2432 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\left_hand_status_off.png                                                               1927 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\left_hand_status_ready.png                                                             2050 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\left_hand_status_ready_alert.png                                                       2432 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\rigft_hand_status_error.png                                                            2401 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\rigft_hand_status_ready_alert.png                                                      2401 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\right_hand_status_off.png                                                              1887 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\right_hand_status_ready.png                                                            2013 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\tracker_status_error.png                                                               3574 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\tracker_status_off.png                                                                 3997 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\tracker_status_ready.png                                                               3306 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\icons\tracker_status_ready_alert.png                                                         3574 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\input\steam_app_450390_bindings_hand_controller.json                                        20653 2025-12-15 19:47:39
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\input\vd_hand_controller_profile.json                                                        2594 2025-12-15 19:48:01
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\input\vd_hand_controller_remapping.json                                                      2717 2025-12-15 19:48:01
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\input\vrcompositor_bindings_hand_controller.json                                             5136 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\localization\localization.json                                                                327 2025-12-15 19:48:09
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Controller_Focus3_PC_Albedo.png                2251111 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Controller_Focus3_PC_Specular.png               169715 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LBody.mtl                                          219 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LBody.obj                                       308295 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Left.png                                         43077 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_app_button.mtl                                206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_app_button.obj                              27434 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_body.mtl                                      200 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_body.obj                                   930948 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_controller_texture.tga                   12582956 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_grip.mtl                                      202 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_grip.obj                                    53834 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_home_button.mtl                               207 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_home_button.obj                             24768 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_joystick.mtl                                  204 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_joystick.obj                                43052 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_trigger.mtl                                   203 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_trigger.obj                                 92327 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_x_button.mtl                                  204 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_x_button.obj                                25833 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_y_button.mtl                                  204 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\left_y_button.obj                                25857 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LGrip.mtl                                          219 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LGrip.obj                                        18411 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LJoystick.mtl                                      223 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LJoystick.obj                                    53812 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LMenu.mtl                                          219 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LMenu.obj                                        11386 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LPico.mtl                                          219 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LPico.obj                                        18558 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LTrigger.mtl                                       222 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LTrigger.obj                                     18128 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LX.mtl                                             216 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LX.obj                                           16126 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LY.mtl                                             216 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\LY.obj                                           16148 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_AppButton.mtl                                    210 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_AppButton.obj                                  20811 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Battery.mtl                                      171 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Battery.obj                                     2364 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_body.mtl                                         205 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_body.obj                                     1076741 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_ButtonX.mtl                                      208 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_ButtonX.obj                                    25632 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_ButtonY.mtl                                      208 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_ButtonY.obj                                    25650 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Grip.mtl                                         205 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Grip.obj                                       71013 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Light.mtl                                        206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Light.obj                                       8741 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Thumbstick.mtl                                   211 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_Thumbstick.obj                                136479 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_TriggerKey.mtl                                   211 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\L_TriggerKey.obj                                 79712 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Phx_controller_Albedo.png                       243262 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Phx_controller_Albedo_light.png                 171120 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Phx_controller_Hight.png                         10627 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Phx_controller_L.png                            139679 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Phx_controller_L_AO.png                         123284 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\Phx_controller_Normal.png                       249999 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\pico_neo3_leftcontroller.png                     92077 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\pico_neo3_leftcontroller_thumbnail.png           92077 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\pico_phoeinx_leftcontroller_joystick.json         4500 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\pico_phoeinx_leftcontroller_trackpad.json         5186 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_left\vive_focus3_controller_left_thumbnail.png        27005 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Controller_Focus3_PC_Albedo.png               2251111 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Controller_Focus3_PC_Specular.png              169715 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Phx_controller_Albedo.png                      243262 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Phx_controller_Albedo_light.png                171120 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Phx_controller_Hight.png                        10627 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Phx_controller_Normal.png                      249999 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Phx_controller_R.png                           142010 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Phx_controller_R_AO.png                        125583 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\pico_neo3_rightcontroller.png                   92077 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\pico_neo3_rightcontroller_thumbnail.png         92077 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\pico_phoeinx_rightcontroller_joystick.json       4517 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\pico_phoeinx_rightcontroller_trackpad.json       5143 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RA.mtl                                            203 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RA.obj                                          16179 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RB.mtl                                            203 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RB.obj                                          16276 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RBody.mtl                                         206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RBody.obj                                      303693 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RGrip.mtl                                         206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RGrip.obj                                       18494 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\Right.png                                       32207 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_app_button.mtl                              208 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_app_button.obj                            27293 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_a_button.mtl                                206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_a_button.obj                              26064 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_body.mtl                                    202 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_body.obj                                 934348 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_b_button.mtl                                206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_b_button.obj                              26089 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_controller_texture.tga                 12582956 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_grip.mtl                                    202 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_grip.obj                                  54651 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_home_button.mtl                             209 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_home_button.obj                           24981 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_joystick.mtl                                206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_joystick.obj                              42819 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_trigger.mtl                                 205 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\right_trigger.obj                               92585 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RJoystick.mtl                                     210 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RJoystick.obj                                   53458 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RMenu.mtl                                         206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RMenu.obj                                       11244 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RPico.mtl                                         206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RPico.obj                                       18394 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RTrigger.mtl                                      209 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\RTrigger.obj                                    18046 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Battery.mtl                                     171 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Battery.obj                                    2364 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_body.mtl                                        205 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_body.obj                                    1078372 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_ButtonA.mtl                                     208 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_ButtonA.obj                                   25822 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_ButtonB.mtl                                     208 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_ButtonB.obj                                   25840 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Grip.mtl                                        205 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Grip.obj                                      72087 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_HomeButton.mtl                                  211 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_HomeButton.obj                                20726 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Light.mtl                                       206 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Light.obj                                      8827 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Thumbstick.mtl                                  211 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_Thumbstick.obj                               136431 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_TriggerKey.mtl                                  211 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\R_TriggerKey.obj                                79776 2025-12-15 19:48:19
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\oculus_quest2_controller_right\vive_focus3_controller_right_thumbnail.png      27086 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\body.mtl                                           319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\body.obj                                        741786 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\button_a.mtl                                       319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\button_a.obj                                     22676 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\button_b.mtl                                       319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\button_b.obj                                     22656 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\button_system.mtl                                  319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\button_system.obj                                24733 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\gripsqueeze.mtl                                    319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\gripsqueeze.obj                                  42570 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\led_left.mtl                                       319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\led_left.obj                                      6236 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\status_left.mtl                                    109 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\status_left.obj                                   5429 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\status_left.png                                  23971 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\thumbstick.mtl                                     319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\thumbstick.obj                                   49059 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad.mtl                                       319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad.obj                                     39557 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad_scroll_cut.mtl                            319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad_scroll_cut.obj                          41468 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad_scroll_wheel.mtl                          319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad_scroll_wheel.obj                        70860 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad_touch.mtl                                 319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trackpad_touch.obj                               40587 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trigger.mtl                                        319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\trigger.obj                                      41615 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\valve_controller_knu_1_0_left.json                7519 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\valve_controller_knu_1_0_left.mtl                  319 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\valve_controller_knu_1_0_left.obj              1056430 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\valve_controller_knu_1_0_left_diff.png         3090970 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\valve_controller_knu_1_0_left_low_res.obj        31849 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\valve_controller_knu_1_0_left_spec.png         5722572 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_left\valve_controller_knu_1_0_left_thumbnail.png      32922 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\body.mtl                                          322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\body.obj                                       825728 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\button_a.mtl                                      322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\button_a.obj                                    20031 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\button_b.mtl                                      322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\button_b.obj                                    20047 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\button_system.mtl                                 322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\button_system.obj                               24780 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\gripsqueeze.mtl                                   322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\gripsqueeze.obj                                 42807 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\led_right.mtl                                     322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\led_right.obj                                    6292 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\status_right.mtl                                  110 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\status_right.obj                                 5426 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\status_right.png                                23971 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\thumbstick.mtl                                    322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\thumbstick.obj                                  48784 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad.mtl                                      322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad.obj                                    39663 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad_scroll_cut.mtl                           322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad_scroll_cut.obj                         40792 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad_scroll_wheel.mtl                         322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad_scroll_wheel.obj                       73680 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad_touch.mtl                                322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trackpad_touch.obj                              40820 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trigger.mtl                                       322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\trigger.obj                                     41708 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\valve_controller_knu_1_0_right.json              7534 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\valve_controller_knu_1_0_right.mtl                322 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\valve_controller_knu_1_0_right.obj            1060159 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\valve_controller_knu_1_0_right_diff.png       3089859 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\valve_controller_knu_1_0_right_low_res.obj      31878 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\valve_controller_knu_1_0_right_spec.png       5724567 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\rendermodels\valve_controller_knu_1_0_right\valve_controller_knu_1_0_right_thumbnail.png    33099 2025-12-13 23:36:16
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\settings\default.vrsettings                                                                  6714 2025-12-19 19:04:58
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\resources\settings\settingsschema.vrsettings                                                           3429 2025-12-19 19:04:58
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\tracing\Capture-ETL.bat                                                                                 155 2025-01-30 00:46:48
+C:\Program Files\Virtual Desktop Streamer\OpenVRDriver\tracing\driver_VirtualDesktop.wprp                                                                     2194 2025-01-30 00:46:48
+C:\Program Files\Virtual Desktop Streamer\OpenXR\Capture-ETL.bat                                                                                               146 2026-04-07 09:51:18
+C:\Program Files\Virtual Desktop Streamer\OpenXR\LICENSE                                                                                                      1103 2026-04-07 09:51:18
+C:\Program Files\Virtual Desktop Streamer\OpenXR\THIRD_PARTY                                                                                                 68163 2026-04-07 09:51:18
+C:\Program Files\Virtual Desktop Streamer\OpenXR\virtualdesktop-openxr-32.dll                                                                              1279336 2026-04-07 04:49:55
+C:\Program Files\Virtual Desktop Streamer\OpenXR\virtualdesktop-openxr-32.json                                                                                 152 2026-04-07 09:56:54
+C:\Program Files\Virtual Desktop Streamer\OpenXR\virtualdesktop-openxr.dll                                                                                 1345896 2026-04-07 04:49:54
+C:\Program Files\Virtual Desktop Streamer\OpenXR\virtualdesktop-openxr.json                                                                                    150 2026-04-07 09:57:36
+C:\Program Files\Virtual Desktop Streamer\OpenXR\VirtualDesktopOpenXR.wprp                                                                                    2659 2026-04-07 09:51:18
+
+
+--- Naujausio VDS žurnalo pabaiga ---
+C:\ProgramData\Virtual Desktop\OpenXR.log
+2026-05-15 13:28:55 +0300: VirtualDesktopOpenXR - v1.0.10 (051774f3d89c131312963877cdf53584ddca98b2) (C:\Program Files\Virtual Desktop Streamer\OpenXR)
+2026-05-15 13:28:55 +0300: Application: Unity Application (QB VR ShootingRange.exe); Engine: Unity
+2026-05-15 13:28:55 +0300: Application request API version 1.0.34
+2026-05-15 13:28:55 +0300: Requested extension: XR_KHR_D3D11_enable
+2026-05-15 13:28:55 +0300: Requested extension: XR_KHR_composition_layer_depth
+2026-05-15 13:28:55 +0300: Requested extension: XR_KHR_visibility_mask
+2026-05-15 13:28:55 +0300: Requested extension: XR_OCULUS_audio_device_guid
+2026-05-15 13:28:55 +0300: Using Virtual Desktop runtime
+2026-05-15 13:28:55 +0300: Streamer: 1.34.18
+2026-05-15 13:28:55 +0300: OVR: 1.64.0
+2026-05-15 13:28:55 +0300: xrGetSystem failed with XR_ERROR_FORM_FACTOR_UNAVAILABLE
+=== Tinklas ===
+
+InterfaceAlias IPAddress     PrefixLength
+-------------- ---------     ------------
+Ethernet       172.16.43.175           24
+
+
+
+InterfaceAlias NetworkCategory
+-------------- ---------------
+Ethernet               Private
+
+
+--- Ugniasienė ---
+
+Name    Enabled
+----    -------
+Domain    False
+Private   False
+Public    False
+
+
+--- Užimti ALVR prievadai (9943/9944) ---
+=== Station agent ===
+C:\Station-Agent\station-agent.exe
+
+server:
+    host: 0.0.0.0
+    port: 8087
+    auth:
+        enabled: true
+experiences: C:/experiences
+skip_focus: true
+logging:
+    level: info
+    format: json
+system:
+    hostname: maia-2001
+s3:
+    enabled: true
+    initial_sync: false
+    periodic_sync: false
+    sync_interval: 5
+    bucket: cloud-atlas-eu-maia
+    region: eu-central-1
+    endpoint: https://maia.cloud-atlas.eu:9000
+    insecure: true
+screensaver:
+    enabled: false
+    image_path: loader.gif
+=== Patirtys ===
+
+
+
+Id                     Name                             Duration Launch                                                       
+--                     ----                             -------- ------                                                       
+archive                                                                                                                       
+howitzer               Howitzer PC v1.2                 0        installed_game\Howitzer Operator VR.exe                      
+installer                                                                                                                     
+LaMagieOpera-Client    LaMagieOpera-Client              0        C:\experiences\LaMagieOpera-Client\LaMagieOpera.exe          
+ToA S                  Trail of Angels                  0        C:\experiences\ToA S\TrailOfAngels.exe                       
+VRShootingRange        VR Shooting Range                0        C:\experiences\VRShootingRange\QB VR ShootingRange.exe       
+VRShootingRange-v1.2.0 QBranch VR Shooting Range v1.2.0 0        C:\experiences\VRShootingRange-v1.2.0\QB VR ShootingRange.exe
+VRShootingRange-V2     VR Shooting Range V2             0        C:\experiences\VRShootingRange-V2\QB VR ShootingRange.exe    
+VRShootingRange-V3     VR Shooting Range V3             0        C:\experiences\VRShootingRange-V2\QB VR ShootingRange.exe    
+VRShootingRange-V4     ShootingRange                    0        installed_game/ShootingRange/QBTechnologies-ShootingRange.exe
+
+
+=== Diskas ===
+
+        Used        Free
+        ----        ----
+197336158208 70975561728
+
+

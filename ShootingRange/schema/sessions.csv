@@ -1,0 +1,3 @@
+session_id,participant_id,station_id,headset_id,headset_model,experience_id,experience_version,streamer,streamer_version,openxr_runtime,codec,bitrate_mbps,refresh_hz,resolution,foveation,wifi_band_ghz,condition,order_index,start_utc,end_utc,status,operator,notes
+EXAMPLE-0001,P001,maia-2001,HS-01,Meta Quest 3,VRShootingRange-V4,1.2.0,VDS,1.34.18,SteamVR,AV1 10-bit,150,90,Godlike,off,5,VDS,1,2026-12-02T10:00:00.000Z,2026-12-02T10:12:30.000Z,completed,op1,
+EXAMPLE-0002,P001,maia-2001,HS-01,Meta Quest 3,VRShootingRange-V4,1.2.0,ALVR,20.x,SteamVR,AV1 10-bit,150,90,auto,off,5,ALVR,2,2026-12-02T10:20:00.000Z,2026-12-02T10:32:10.000Z,completed,op1,

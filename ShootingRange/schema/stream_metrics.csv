@@ -1,0 +1,3 @@
+session_id,t_utc_ms,streamer,fps_client,fps_server,latency_total_ms,latency_game_ms,latency_encode_ms,latency_network_ms,latency_decode_ms,bitrate_mbps,packet_loss_pct,frames_dropped,source
+EXAMPLE-0001,1796205602000,VDS,,,,,,,,,,,n/a
+EXAMPLE-0002,1796206802000,ALVR,90,90,38.5,11.0,5.2,8.1,4.0,148.2,0.1,0,alvr

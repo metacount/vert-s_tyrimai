@@ -1,0 +1,6 @@
+session_id,participant_id,phase,instrument,item,value,t_utc_ms
+EXAMPLE-0001,P001,pre,SSQ,nausea_general_discomfort,0,1796205500000
+EXAMPLE-0001,P001,during,sickness_0_10,rating,2,1796205720000
+EXAMPLE-0001,P001,post,SSQ,nausea_general_discomfort,1,1796206400000
+EXAMPLE-0001,P001,post,IPQ,SP1,5,1796206400000
+EXAMPLE-0001,P001,post,NASA-TLX,mental_demand,60,1796206400000

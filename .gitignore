@@ -1,0 +1,28 @@
+# Žali matavimų duomenys – saugomi ne git'e (dideli, gali turėti tinklo srauto turinio)
+ShootingRange/data/
+
+# Dalyvių duomenys niekada nekeliami į git (BDAR) – tik schema/
+**/participants/
+**/raw/
+
+# Paslaptys / vietinės konfigūracijos
+*.env
+.env*
+*secret*
+*credential*
+config.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Capture formatai, jei atsidurtų ne data/ aplanke
+*.pcapng
+*.pcap
+*.etl
+
+# OS / editoriai
+Thumbs.db
+desktop.ini
+.vscode/

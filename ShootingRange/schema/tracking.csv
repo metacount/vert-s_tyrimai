@@ -1,0 +1,5 @@
+session_id,t_utc_ms,device,pos_x,pos_y,pos_z,rot_qx,rot_qy,rot_qz,rot_qw,trigger,tracking_ok,source
+EXAMPLE-0001,1796205602000,hmd,0.012,1.652,-0.031,0.010,0.120,-0.002,0.993,,1,openvr
+EXAMPLE-0001,1796205602000,right,0.210,1.420,-0.380,0.050,0.110,0.010,0.992,0.85,1,openvr
+EXAMPLE-0001,1796205602011,hmd,0.012,1.652,-0.030,0.010,0.121,-0.002,0.993,,1,openvr
+EXAMPLE-0001,1796205602011,right,0.211,1.421,-0.381,0.050,0.111,0.010,0.992,1.00,1,openvr

@@ -1,0 +1,8 @@
+session_id,t_utc_ms,host,metric,value,unit,source
+EXAMPLE-0001,1796205600000,maia-2001,gpu_util,72,pct,nvidia-smi
+EXAMPLE-0001,1796205600000,maia-2001,nvenc_util,31,pct,nvidia-smi
+EXAMPLE-0001,1796205600000,maia-2001,cpu_util,24,pct,windows-exporter
+EXAMPLE-0001,1796205600000,HS-01,wifi_rssi,-52,dBm,vr-metrics-exporter
+EXAMPLE-0001,1796205600000,HS-01,net_rx_rate,18.6,MBps,vr-metrics-exporter
+EXAMPLE-0001,1796205600000,HS-01,thermal_soc,41.5,C,vr-metrics-exporter
+EXAMPLE-0001,1796205600000,HS-01,battery,0.84,ratio,vr-metrics-exporter

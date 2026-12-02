@@ -1,0 +1,9 @@
+session_id,t_utc_ms,t_session_s,event_type,round_id,target_id,target_type,target_distance_m,target_speed_mps,hand,hit_x_cm,hit_y_cm,score,reaction_ms,source
+EXAMPLE-0001,1796205600000,0.000,round_start,1,,,,,,,,,,game
+EXAMPLE-0001,1796205601250,1.250,target_spawn,1,T1,static,10,0,,,,,,game
+EXAMPLE-0001,1796205602030,2.030,shot,1,T1,static,10,0,right,,,,780,game
+EXAMPLE-0001,1796205602031,2.031,hit,1,T1,static,10,0,right,1.8,-0.6,9,781,game
+EXAMPLE-0001,1796205603400,3.400,target_spawn,1,T2,moving,15,1.5,,,,,,game
+EXAMPLE-0001,1796205604550,4.550,shot,1,T2,moving,15,1.5,right,,,,1150,game
+EXAMPLE-0001,1796205604551,4.551,miss,1,T2,moving,15,1.5,right,,,0,,game
+EXAMPLE-0001,1796205660000,60.000,round_end,1,,,,,,,,,,game
