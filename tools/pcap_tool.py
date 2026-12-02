@@ -186,12 +186,12 @@ def decode_status(b):
     }
 
 
-def cmd_gunevents(pkts, folder, gun_mac="44b176a8e97c"):
+def cmd_gunevents(pkts, folder, markers=None, gun_mac="44b176a8e97c"):
     """Ginklo įvykiai -> gun_events.csv (events.csv schemos stulpeliai)."""
     gun = bytes.fromhex(gun_mac)
     session_id = Path(folder).name
     rows, prev = [], None
-    t_start = pkts[0]["ts"] if pkts else 0
+    t_start = markers[0][0] if markers else (pkts[0]["ts"] if pkts else 0)   # capture_start
     for p in pkts:
         b = p["payload"]
         if p["proto"] != "UDP" or len(b) < 16 or b[2:8] != gun or b[8:14] == b"\xff" * 6 or b[15] != 0:
@@ -243,7 +243,7 @@ def main():
     elif cmd == "dump":
         cmd_dump(pkts, markers, rest, limit)
     elif cmd == "gunevents":
-        cmd_gunevents(pkts, folder)
+        cmd_gunevents(pkts, folder, markers)
     else:
         print(__doc__)
 

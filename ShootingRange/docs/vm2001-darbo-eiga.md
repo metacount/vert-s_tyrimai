@@ -360,6 +360,15 @@ python pcap_tool.py dump      ..\ShootingRange\data\gun\20261202-130415 src=172.
 python pcap_tool.py gunevents ..\ShootingRange\data\gun\20261202-130415   # -> gun_events.csv
 ```
 
+Grafikai naršyklėje (JupyterLab, aplinka `Tyrimai\.venv`):
+
+```powershell
+cd C:\Code\Tyrimai
+.\.venv\Scripts\jupyter lab analysis\bandymas.ipynb
+```
+
+Notebook'e pakeisti `BANDYMAS = "..."` ir *Run → Run All Cells*. Notebook'as generuojamas iš `analysis\make_bandymas_nb.py`.
+
 2 bandymo seka, paleista 2026-12-02 (po `start`):
 
 ```powershell
@@ -426,6 +435,16 @@ Rizikos, kurias tikrinsime pirmame bandyme:
 - **Ne per Wi-Fi**, kad nekonkuruotų su PBS srautu.
 
 Abiem atvejais akinių įrašymas šiek tiek apkrauna akinius (įvertinsime lyginant su įrašu be jo).
+
+Akinių įrašo perkėlimas į kompiuterį:
+
+| Būdas | Kaip | Pastabos |
+|---|---|---|
+| **USB laidas** (pradžiai) | Akiniai prie kompiuterio → Explorer (MTP) → aplankas su ekrano įrašais | Patikima, nieko diegti nereikia |
+| Belaidis FTP | Vieną kartą per USB įdiegti failų tvarkyklę su FTP serveriu (pvz., CX File Explorer) → pasiimti failus per Wi-Fi | Tik **po sesijos** (nekonkuruoti su PBS) |
+| PICO telefono programa | Medijos sinchronizavimas į telefoną | Lėta, sunku automatizuoti |
+
+Belaidžio adb vartotojiškuose PICO nėra (žr. `cloud-atlas/vr-metrics-exporter/context.md`), todėl `scrcpy` ir adb reikia laido.
 
 ### Bandymo tvarka su vaizdu
 
