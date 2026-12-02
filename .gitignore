@@ -1,6 +1,13 @@
 # Žali matavimų duomenys – saugomi ne git'e (dideli, gali turėti tinklo srauto turinio)
 ShootingRange/data/
 
+# QAROS: diegimo failai ir demo iš Google Drive (dideli, trečiųjų šalių), crash report'ai
+Qaros/dist/
+Qaros/data/
+
+# Analizės rezultatai (išvestiniai iš data/, perskaičiuojami)
+computerVision/out/
+
 # Dalyvių duomenys niekada nekeliami į git (BDAR) – tik schema/
 **/participants/
 **/raw/

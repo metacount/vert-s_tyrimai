@@ -25,6 +25,7 @@ Komandos paleidžiamos **savo kompiuteryje** PowerShell lange, nebent nurodyta �
 | 2026-12-02 | Bandymas su vaizdu: ginklas + VM video `C:\Temp\gun\20261202-151919` (15:19:19–15:22:10 VM laiku), V4 `TrackingRecordings\2026-12-02_15-18-59_HK416.csv`, akinių įrašas `ScreenRecording_2026.12.02-14.19.44.mp4` (H.264 1920×1920, **30 fps**, 123,1 s, 13:19:44–13:21:47 UTC). Akinių failo pavadinimas = įrašo pradžia akinių laiku (UTC+1), MP4 `creation_time` = pabaiga (UTC). TrackingRecordings nukopijuoti į `data\sr_tracking\` |
 | 2026-12-02 | **VM vaizdo įrašymas veikia:** `gun\20261202-151919\video_vm.mkv` 1920×1080, 59 fps, 1 išmestas kadras, ~23 Mbit/s, 13:19:29,6–13:22:03 UTC (dengia akinių įrašą). 2 pora be ginklo: VM `C:\Temp\video\20261202-154500` + akiniai `ScreenRecording_2026.12.02-14.45.31.mp4` (13:45:31–13:48:15 UTC). `video-capture.ps1` pataisytas: `ffmpeg_vm.log` dabar paprastas tekstas (buvo UTF-16), skriptą įkelti iš naujo |
 | 2026-12-02 | `video_vm.mkv` negalima prasukti: priverstinai nutrauktas ffmpeg neįrašo indekso (Cues) ir trukmės. `video-capture.ps1 -Action stop` dabar perpakuoja į `video_vm.mp4` (`-c copy`, be perkodavimo). Esami įrašai perpakuojami lokaliai |
+| 2026-12-02 | Pirma CV analizė (`computerVision/analyze.py`, 20261202-151919): V4 šūvis ↔ žybsnis VM vaizde ±8 ms (38 iš 57 žybsnių matomi); 105 B ginklo paketas ateina ~200 ms po pirmo serijos šūvio ir ~40 ms po kitų. Akinių absoliutaus vėlinimo išmatuoti negalima (akinių laikrodis). **Kitam bandymui: uždaryti V4 Settings langą VM darbalaukyje** (dengė didžiąją vaizdo dalį) |
 
 ## Testo sesijos tvarka (santrauka)
 
@@ -536,6 +537,15 @@ Set-ExecutionPolicy -Scope Process Bypass -Force                              # 
 & C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s -List                      # tik parodyti, kas bus kopijuojama (su MB)
 & C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s                            # kopijuoti
 & C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s -Skip 20261202-150211      # praleisti didelį aplanką
+```
+
+**Dideli video failai per WinRM gali būti nukopijuoti nepilnai be klaidos** (2026-12-02: `150211` 408 iš ~514 MB, `154500` 244 iš 627 MB). `fetch-data.ps1` dabar lygina dydžius. Vieno failo pakartotinis kopijavimas ir patikrinimas:
+
+```powershell
+Copy-Item C:\Temp\video\20261202-154500\video_vm.mkv -Destination C:\Code\Tyrimai\ShootingRange\data\video\vm\20261202-154500\ -FromSession $s
+Copy-Item C:\Temp\gun\20261202-150211\video_vm.mkv -Destination C:\Code\Tyrimai\ShootingRange\data\gun\20261202-150211\ -FromSession $s
+Invoke-Command -Session $s { (Get-Item C:\Temp\video\20261202-154500\video_vm.mkv).Length, (Get-Item C:\Temp\gun\20261202-150211\video_vm.mkv).Length }
+(Get-Item C:\Code\Tyrimai\ShootingRange\data\video\vm\20261202-154500\video_vm.mkv).Length, (Get-Item C:\Code\Tyrimai\ShootingRange\data\gun\20261202-150211\video_vm.mkv).Length
 ```
 
 Jei kopijuojant `gpu.csv`/`net.csv` užrakinti („being used by another process“): liko veikiantys `nvidia-smi`/`typeperf` nuo nesustabdyto įrašo. Sustabdyti ir nukopijuoti iš naujo (nuo 2026-12-02 `gun-capture.ps1` juos stabdo automatiškai per `start` ir `stop`):

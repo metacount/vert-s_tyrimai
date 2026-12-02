@@ -20,8 +20,9 @@ V4 atvaizduoja kadrą ──► PBS koduoja ──► Wi-Fi ──► PICO 4 Ult
 | 4 | maia-2001 GPU | GPU ir NVENC apkrova, atmintis, temperatūra | `nvidia-smi --query-gpu=... -lms 1000` → CSV | 1 s | Planuojama |
 | 5 | maia-2001 tinklas | Išsiunčiamas srautas (faktinis bitų srautas) | `typeperf` tinklo plokštės skaitikliai | 1 s | Planuojama |
 | 6 | PICO akiniai | Wi-Fi RSSI ir ryšio greitis, gaunamas srautas, temperatūros, baterija | vr-metrics-exporter → Mimir | 15 s (tyrimams 1 s) | Veikia |
-| 7 | Vaizdas akiniuose | Ką mato žmogus, su srauto artefaktais | PICO ekrano įrašymas arba `scrcpy` per USB | 72–90 fps | Instrukcija paruošta, testuoti |
-| 8 | Vaizdas PC | Originalus kadras (prieš kodavimą) | `Admin/video-capture.ps1` (ffmpeg gdigrab, NVENC, MKV) | 60 fps | Skriptas paruoštas, testuoti (NVENC dalijasi su PBS) |
+| 7 | Vaizdas akiniuose | Ką mato žmogus, su srauto artefaktais | PICO ekrano įrašymas (palaikyti valdiklio fotoaparato mygtuką) | 30 fps, 1920×1920, viena akis | **Veikia** (2026-12-02) |
+| 8 | Vaizdas PC | V4 lango vaizdas (prieš kodavimą) | `Admin/video-capture.ps1` (ffmpeg gdigrab, NVENC, MKV → MP4) | ~59 fps | **Veikia** (2026-12-02) |
+| 10 | V4 `TrackingRecordings` | Kiekvieno kadro ginklo ir akinių padėtis, greitis, `firing`, Fire Hold etapai (~78 fps) + `_summary.txt` | V4 Settings → PICO → „Record Tracking“; `fetch-data.ps1` → `data/sr_tracking/` | Žaidimo kadras | **Veikia** (2026-12-02); laikas sulygiuojamas pagal VM žybsnius ±8 ms |
 | 9 | Sesija | Dalyvis, laikas, PBS nustatymų ir `QBTSavedData.json` kopija | Sesijos pradžios ir pabaigos skriptas | Kartą | Planuojama |
 
 ## Sinchronizacija

@@ -58,10 +58,21 @@ Po antraštės (kai kuriuose tipuose po trumpos įvykio dalies) eina įrašai `<
 - Pirmos `5 suviai` ir `detuve` žymių metu ginklas buvo neprisijungęs, todėl duomenų nėra.
 - **Dėtuvės keitimas dar neužfiksuotas** (reikia pakartoti, kai ginklas prisijungęs).
 
+## Šūvio paketo laikas vs V4 šūvis (bandymas 20261202-151919)
+
+Palyginta su V4 `TrackingRecordings` `firing` stulpeliu (sulygiuotu pagal žybsnius VM vaizde, ±8 ms), `computerVision/analyze.py`:
+
+| Šūvis serijoje | 105 B „shot“ paketas ateina po V4 šūvio |
+|---|---|
+| Pirmas | **~200 ms** (mediana 202, p10–p90 176–219, n=19) |
+| Kiti | ~40 ms (mediana 42, p10–p90 17–69, n=37) |
+
+Išvada: V4 iššauna **anksčiau**, nei ateina 105 B paketas, vadinasi, žaidimas reaguoja į ankstesnį ginklo pranešimą (tikėtina gaiduko paspaudimas tarp telemetrijos ar įvykių paketų). 105 B paketas yra ginklo ataskaita apie šūvį, ne gaiduko momentas. Tiksliam laikui naudoti V4 `firing` arba surasti gaiduko paketą (žr. 3 klausimą).
+
 ## Atviri klausimai
 
 1. Dėtuvės keitimas: kaip atrodo šoviniai ir kiti laukai (`reload` įvykis dekoderyje aptinka šovinių padidėjimą).
 2. Pavienio šūvio režimas: ar 1 paspaudimas = 1 šūvis.
-3. Gaiduko būsena: kuris laukas tikrai rodo paspaudimą ir atleidimą.
+3. Gaiduko būsena: kuris laukas tikrai rodo paspaudimą ir atleidimą. Ieškoti paketų ~0–30 ms prieš V4 `firing` pradžias (`computerVision/out/<bandymas>/suviu_poros.csv`).
 4. Telemetrijos raktų prasmė ir vienetai.
 5. Multicast 39 B pranešimų iš V4 turinys.

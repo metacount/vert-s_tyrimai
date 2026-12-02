@@ -68,6 +68,10 @@ foreach ($p in $plan | Where-Object Busena -eq "KOPIJUOTI") {
   New-Item -ItemType Directory -Force $p.Dst | Out-Null
   Write-Host "Kopijuojama $($p.Path) ($($p.MB) MB) -> $($p.Dst)" -ForegroundColor Cyan
   Copy-Item $p.Path -Destination $p.Dst -Recurse -FromSession $Session
+  # Patikrinimas: dideli failai per WinRM kartais nukopijuojami nepilnai be klaidos
+  $localMB = [math]::Round(((Get-ChildItem (Join-Path $p.Dst $p.Aplankas) -Recurse -File | Measure-Object Length -Sum).Sum) / 1MB, 1)
+  if ($localMB -lt $p.MB) { Write-Host "  DĖMESIO: nukopijuota $localMB MB iš $($p.MB) MB - kopijuoti iš naujo" -ForegroundColor Red }
+  else { Write-Host "  OK: $localMB MB" -ForegroundColor Green }
 }
 
 # 2. V4 TrackingRecordings
