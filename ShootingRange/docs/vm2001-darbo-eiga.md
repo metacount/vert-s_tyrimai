@@ -20,6 +20,7 @@ Komandos paleidžiamos **savo kompiuteryje** PowerShell lange, nebent nurodyta �
 | 2026-12-02 | Pirmas pilnas įrašas `C:\Temp\gun\20261202-124021`: 37 496 paketai, 0 prarasta, `gpu.csv` ir `net.csv` įrašyti. Žymių beveik nėra. Laukiama kopijos ir antro bandymo su žymėmis |
 | 2026-12-02 | Atliktas 2 bandymas su pilna žymių seka: ramybe → 5 suviai → detuve → ginklas off → ginklas on → stop. Laukiama kopijos į `data\gun\` ir analizės |
 | 2026-12-02 | **Ginklo protokolas iš dalies iššifruotas** (`docs/ginklo-protokolas.md`): `.139` = ginklo tinklo modulis; būsenos paketuose šoviniai ir šūvių skaitiklis, 105 B paketas = šūvis, ~120 Hz judesio telemetrija. `tools/pcap_tool.py gunevents` → `gun_events.csv` (2 bandymas: 18 šūvių) |
+| 2026-12-02 | Paruoštas VM vaizdo įrašymas `Admin/video-capture.ps1` (ffmpeg iš VDS aplanko, MKV) ir akinių įrašymo instrukcija (7 skyrius). Dar neišbandyta |
 
 ## Testo sesijos tvarka (santrauka)
 
@@ -36,6 +37,8 @@ Eiliškumas svarbus: **pirma PBS ir akiniai, tik tada Shooting Range V4**.
 | 7 | Testo veiksmai su žymėmis (`-Action mark`) | savo PC → VM | 6 |
 | 8 | Sustabdyti įrašymą (`-Action stop`) ir parsisiųsti į `data\gun\` | savo PC | 6 |
 | 9 | Kol PBS dar veikia: `pbs-inspect.ps1` → `data\pbs_inspect.txt` | savo PC → VM | 5 |
+
+Su vaizdu: tarp 4 ir 5 žingsnių akiniuose pradėti ekrano įrašymą; po 5 žingsnio `video-capture.ps1 -Action start`; prieš 8 žingsnį `video-capture.ps1 -Action stop` (7 skyrius).
 
 ---
 
@@ -380,7 +383,60 @@ Invoke-Command -Session $s { & C:\Temp\admin\gun-capture.ps1 -Action stop }
 
 Testo veiksmai: `ramybe` (30 s) → `V4 paleistas` (palaukti, kol ginklas prisijungs) → `5 suviai` (kas ~5 s) → `detuve` (ištraukti, palaukti 3 s, įdėti) → `serija` (gaidukas 3 s) → `lazeris`.
 
-## 7. Žinomi spąstai
+## 7. Vaizdo įrašymas
+
+Transliuoja **PICO Business Streaming** (ne VDS). Vaizdas imamas dviejuose taškuose:
+
+| Taškas | Kas | Kaip |
+|---|---|---|
+| ① VM | V4 atvaizduotas vaizdas prieš PBS kodavimą | `Admin/video-capture.ps1` (ffmpeg Maia sesijoje) |
+| ④ Akiniai | Ką mato žmogus po kodavimo, Wi-Fi ir dekodavimo | PICO ekrano įrašymas arba `scrcpy` per USB |
+
+### ① VM vaizdas (`Admin/video-capture.ps1`)
+
+- ffmpeg: `C:\Program Files\Virtual Desktop Streamer\ffmpeg.exe` (ateina su VDS).
+- Įrašo visą darbalaukį (`gdigrab`), 60 fps, NVENC H.264 25 Mbit/s → `video_vm.mkv`.
+- Jei vyksta `gun-capture.ps1` įrašas, rašo į tą patį aplanką ir prideda žymes `video_start`/`video_stop`.
+- `video_vm_start_utc.txt`: UTC ms prieš ffmpeg paleidimą (apytikslis sinchronizavimas; tikslus pagal šūvius).
+
+```powershell
+# Savo kompiuteryje
+Copy-Item C:\Code\Tyrimai\Admin\video-capture.ps1 -Destination C:\Temp\admin\ -ToSession $s
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action start }
+# ... testas ...
+Invoke-Command -Session $s { & C:\Temp\admin\video-capture.ps1 -Action stop }
+```
+
+Rizikos, kurias tikrinsime pirmame bandyme:
+- **NVENC dalijasi PBS:** papildomas kodavimas gali paveikti PBS srautą. Žiūrėti `gpu.csv` (`utilization.encoder`). Jei trukdo: `-Encoder libx264` (apkrauna CPU).
+- **Juodas vaizdas:** jei V4 veikia išskirtiniame pilno ekrano režime, `gdigrab` gali įrašyti juodą kadrą. Tada bandysime `ddagrab`.
+- `ffmpeg_vm.log`: klaidos ir faktinis fps.
+
+### ④ Akinių vaizdas
+
+1 variantas: **PICO sistemos ekrano įrašymas** (paprasčiausia):
+1. Akiniuose: greitieji nustatymai → ekrano įrašymas (Record). Pradėti **prieš** `gun-capture start`.
+2. Testo pabaigoje sustabdyti.
+3. Failą perkelti per USB į kompiuterį (akiniai kaip MTP įrenginys, aplankas su įrašais) → `data\gun\<aplankas>\video_hmd.mp4`.
+4. Užrašyti apytikslį pradžios laiką (sinchronizuosime pagal šūvius).
+
+2 variantas: **`scrcpy` per USB** į nešiojamą kompiuterį (tikslesnis laikas, bet su laidu):
+- Akiniuose įjungti kūrėjo režimą ir USB derinimą, prijungti laidą.
+- `scrcpy --no-audio --record video_hmd.mkv` (laikas pagal nešiojamo kompiuterio laikrodį).
+- **Ne per Wi-Fi**, kad nekonkuruotų su PBS srautu.
+
+Abiem atvejais akinių įrašymas šiek tiek apkrauna akinius (įvertinsime lyginant su įrašu be jo).
+
+### Bandymo tvarka su vaizdu
+
+1. PBS paleistas, akiniai prijungti, ginklas **įjungtas ir prisijungęs**.
+2. Akiniuose pradėti ekrano įrašymą.
+3. `gun-capture.ps1 -Action start` → `video-capture.ps1 -Action start`.
+4. V4 paleistas → žymės ir veiksmai: `ramybe` (20 s), `pavienis` (3 šūviai), `detuve`, `serija` (2 paspaudimai).
+5. `video-capture.ps1 -Action stop` → `gun-capture.ps1 -Action stop`. Akiniuose sustabdyti įrašymą.
+6. Parsisiųsti aplanką ir įdėti akinių įrašą į jį (`video_hmd.mp4`).
+
+## 8. Žinomi spąstai
 
 - **Session 0:** GUI ir VR programos per nuotolinę sesiją paleidžiamos tik per `Start-AsMaia` arba agentą.
 - **Notepad skriptuose:** nuotolinėje sesijoje skriptas pakibtų ant nematomo lango, todėl skriptai tikrina `$PSSenderInfo`.

@@ -20,8 +20,8 @@ V4 atvaizduoja kadrą ──► PBS koduoja ──► Wi-Fi ──► PICO 4 Ult
 | 4 | maia-2001 GPU | GPU ir NVENC apkrova, atmintis, temperatūra | `nvidia-smi --query-gpu=... -lms 1000` → CSV | 1 s | Planuojama |
 | 5 | maia-2001 tinklas | Išsiunčiamas srautas (faktinis bitų srautas) | `typeperf` tinklo plokštės skaitikliai | 1 s | Planuojama |
 | 6 | PICO akiniai | Wi-Fi RSSI ir ryšio greitis, gaunamas srautas, temperatūros, baterija | vr-metrics-exporter → Mimir | 15 s (tyrimams 1 s) | Veikia |
-| 7 | Vaizdas akiniuose | Ką mato žmogus, su srauto artefaktais | PICO ekrano įrašymas arba `scrcpy` per USB | 72–90 fps | Testuoti |
-| 8 | Vaizdas PC | Originalus kadras (prieš kodavimą) | V4 lango (mirror) įrašymas | 60–90 fps | Testuoti (OBS apkrauna NVENC) |
+| 7 | Vaizdas akiniuose | Ką mato žmogus, su srauto artefaktais | PICO ekrano įrašymas arba `scrcpy` per USB | 72–90 fps | Instrukcija paruošta, testuoti |
+| 8 | Vaizdas PC | Originalus kadras (prieš kodavimą) | `Admin/video-capture.ps1` (ffmpeg gdigrab, NVENC, MKV) | 60 fps | Skriptas paruoštas, testuoti (NVENC dalijasi su PBS) |
 | 9 | Sesija | Dalyvis, laikas, PBS nustatymų ir `QBTSavedData.json` kopija | Sesijos pradžios ir pabaigos skriptas | Kartą | Planuojama |
 
 ## Sinchronizacija
