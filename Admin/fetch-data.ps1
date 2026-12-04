@@ -9,6 +9,7 @@
 # Kas kopijuojama:
 #   C:\Temp\gun\<aplankas>    -> data\gun\<aplankas>       (ginklo paketai, gpu.csv, net.csv, VM video, jei buvo)
 #   C:\Temp\video\<aplankas>  -> data\video\vm\<aplankas>  (VM video be ginklo įrašo)
+#   C:\Temp\sr\<aplankas>     -> data\sr_sessions\<aplankas>  (sr-session.ps1: tracking, Player.log, JSON, gun, info.json)
 #   V4 TrackingRecordings\*   -> data\sr_tracking\          (tik nauji failai)
 #   V4 Player.log ir QBTSavedData.json -> data\sr_logs\<data-laikas>\
 # Jau esantys lokalūs aplankai ir failai neperrašomi.
@@ -17,14 +18,18 @@ param(
   [Parameter(Mandatory)] [System.Management.Automation.Runspaces.PSSession]$Session,
   [string]$Data = "C:\Code\Tyrimai\ShootingRange\data",
   [string[]]$Skip = @(),
-  [switch]$List
+  [switch]$List,
+  # Kito Shooting Range diegimo aplankas (pvz., 1.7.0-beta3 testui) ir poaplankis data\sr_tracking\<TrackingSub>
+  [string]$V4 = "C:\experiences\VRShootingRange-V4\installed_game\ShootingRange",
+  [string]$TrackingSub = ""
 )
 
-$v4 = "C:\experiences\VRShootingRange-V4\installed_game\ShootingRange"
+$v4 = $V4
+$trackingDst = if ($TrackingSub) { Join-Path $Data "sr_tracking\$TrackingSub" } else { Join-Path $Data "sr_tracking" }
 
 $remote = Invoke-Command -Session $Session -ArgumentList $v4 {
   param($v4)
-  $dirs = foreach ($root in "C:\Temp\gun", "C:\Temp\video") {
+  $dirs = foreach ($root in "C:\Temp\gun", "C:\Temp\video", "C:\Temp\sr") {
     Get-ChildItem $root -Directory -EA SilentlyContinue | ForEach-Object {
       [pscustomobject]@{
         Kind = (Split-Path $root -Leaf)
@@ -44,7 +49,11 @@ $remote = Invoke-Command -Session $Session -ArgumentList $v4 {
 }
 
 function Get-LocalDir($d) {
-  if ($d.Kind -eq "gun") { Join-Path $Data "gun" } else { Join-Path $Data "video\vm" }
+  switch ($d.Kind) {
+    "gun"     { Join-Path $Data "gun" }
+    "sr"      { Join-Path $Data "sr_sessions" }
+    default   { Join-Path $Data "video\vm" }
+  }
 }
 
 # 1. Aplankai
@@ -58,7 +67,7 @@ $plan = foreach ($d in $remote.Dirs) {
 }
 $plan | Format-Table Tipas, Aplankas, MB, Busena -AutoSize
 
-$newTracking = @($remote.Tracking | Where-Object { -not (Test-Path (Join-Path $Data "sr_tracking\$($_.Name)")) })
+$newTracking = @($remote.Tracking | Where-Object { -not (Test-Path (Join-Path $trackingDst $_.Name)) })
 Write-Host "V4 TrackingRecordings: nauji failai $($newTracking.Count) iš $(@($remote.Tracking).Count)"
 Write-Host "V4 žurnalai: $((@($remote.Logs) | ForEach-Object Name) -join ', ')"
 
@@ -76,7 +85,7 @@ foreach ($p in $plan | Where-Object Busena -eq "KOPIJUOTI") {
 
 # 2. V4 TrackingRecordings
 if ($newTracking.Count) {
-  $dst = Join-Path $Data "sr_tracking"
+  $dst = $trackingDst
   New-Item -ItemType Directory -Force $dst | Out-Null
   foreach ($t in $newTracking) { Copy-Item $t.FullName -Destination $dst -FromSession $Session }
   Write-Host "TrackingRecordings nukopijuota: $($newTracking.Count)" -ForegroundColor Cyan

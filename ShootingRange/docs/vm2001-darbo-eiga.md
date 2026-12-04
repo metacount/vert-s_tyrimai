@@ -26,6 +26,8 @@ Komandos paleidžiamos **savo kompiuteryje** PowerShell lange, nebent nurodyta �
 | 2026-12-02 | **VM vaizdo įrašymas veikia:** `gun\20261202-151919\video_vm.mkv` 1920×1080, 59 fps, 1 išmestas kadras, ~23 Mbit/s, 13:19:29,6–13:22:03 UTC (dengia akinių įrašą). 2 pora be ginklo: VM `C:\Temp\video\20261202-154500` + akiniai `ScreenRecording_2026.12.02-14.45.31.mp4` (13:45:31–13:48:15 UTC). `video-capture.ps1` pataisytas: `ffmpeg_vm.log` dabar paprastas tekstas (buvo UTF-16), skriptą įkelti iš naujo |
 | 2026-12-02 | `video_vm.mkv` negalima prasukti: priverstinai nutrauktas ffmpeg neįrašo indekso (Cues) ir trukmės. `video-capture.ps1 -Action stop` dabar perpakuoja į `video_vm.mp4` (`-c copy`, be perkodavimo). Esami įrašai perpakuojami lokaliai |
 | 2026-12-02 | Pirma CV analizė (`computerVision/analyze.py`, 20261202-151919): V4 šūvis ↔ žybsnis VM vaizde ±8 ms (38 iš 57 žybsnių matomi); 105 B ginklo paketas ateina ~200 ms po pirmo serijos šūvio ir ~40 ms po kitų. Akinių absoliutaus vėlinimo išmatuoti negalima (akinių laikrodis). **Kitam bandymui: uždaryti V4 Settings langą VM darbalaukyje** (dengė didžiąją vaizdo dalį) |
+| 2026-12-03 | Gautas SR `1.7.0-beta3` su 9 tracking profiliais (`data\game\`). Paruoštas testavimo planas (9 skyrius): `tools/qbt_config.py` (konfigūracijos sujungimas, kad liktų mūsų tinklas), `computerVision/profiles.py` (profilių metrikos), `fetch-data.ps1 -V4 -TrackingSub`. Dar nepaleista |
+| 2026-12-03 | 1.7.0-beta3 paleistas iš `C:\experiences\QB_ShootingRange_1.7.0-beta3\`: perkėlus V4 `network` bloką į `<exe>\QBTechnologies\QBTSavedData.json` ginklas prisijungė (komandos: `tyrimas-tracking-profiliai.md` 6.1) |
 
 ## Testo sesijos tvarka (santrauka)
 
@@ -612,3 +614,206 @@ Copy-Item C:\Temp\gun\<aplankas> -Destination C:\Code\Tyrimai\ShootingRange\data
 - **HKCU nuotoliniu būdu** yra prisijungusio naudotojo registras, ne Maia (nebent jungiatės kaip Maia).
 - **Lietuviškos raidės `.ps1` failuose:** saugoti UTF-8 su BOM, nes Windows PowerShell 5.1 kitaip skaito ANSI.
 - **Pakeitimai VM'e:** prieš kiekvieną diegimą Proxmox snapshot.
+
+## 8a. Kiti VM'ai (1001 = ?, 3001 = 172.16.43.179): PBS „connected“, bet akiniuose nėra vaizdo
+
+2026-12-03, maia-3001: PBS 2.2.0 rodo akinius prisijungusius, akiniuose vaizdo nėra net be žaidimo.
+Patikrinta ir sutampa su veikiančiu 2001: Maia `console`/Active; NVIDIA + Virtual Display Driver 1920; PBS
+procesai sesijoje 1; `ps_service` Running; NVENC `sessionCount` 1; užkarda išjungta; ping į akinius
+(172.16.43.104) veikia; PBS 2.2.0.0.
+
+**Priežastis:** 3001 PBS nebuvo nustatytas kaip numatytasis OpenXR runtime. [GUI] PBS → Settings → nustatyti PBS
+kaip default OpenXR runtime. Naujame VM'e tikrinti pirmiausia:
+
+```powershell
+# [VM] turi rodyti PICO/PBS .json (ne SteamVR, ne tuščia)
+(Get-ItemProperty 'HKLM:\SOFTWARE\Khronos\OpenXR\1' -EA SilentlyContinue).ActiveRuntime
+(Get-ItemProperty 'HKCU:\SOFTWARE\Khronos\OpenXR\1' -EA SilentlyContinue).ActiveRuntime
+```
+
+```powershell
+# [PC] vieną kartą (administratorius): Set-Item WSMan:\localhost\Client\TrustedHosts -Value "172.16.43.179" -Concatenate -Force
+# [VM 3001 GUI, administratorius] jei "Access is denied":
+#   Enable-PSRemoting -Force
+#   New-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System -Name LocalAccountTokenFilterPolicy -Value 1 -PropertyType DWord -Force
+$s3 = New-PSSession -ComputerName 172.16.43.179 -Credential (Get-Credential "172.16.43.179\<vardas>")
+
+# [VM] patikrinimų rinkinys (paleisti 3001 ir 2001, palyginti)
+quser
+Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, CurrentHorizontalResolution, Status
+Get-CimInstance Win32_Service | Where-Object { $_.PathName -match 'Streaming|Business|PICO' } | Select-Object Name, State, StartMode
+Get-Process | Where-Object { $_.Path -match 'Streaming|Business|PICO' } | Select-Object Name, Id, SessionId
+nvidia-smi --query-gpu=encoder.stats.sessionCount --format=csv
+Get-NetFirewallProfile | Select-Object Name, Enabled
+(Get-Item "C:\Program Files\Business Streaming\Business Streaming.exe").VersionInfo.ProductVersion
+
+# [PC] PBS žurnalai ir nustatymai abiejuose VM'uose (palyginimui)
+Invoke-Command -Session $s3 { New-Item -ItemType Directory -Force C:\Temp\admin | Out-Null }
+Copy-Item C:\Code\Tyrimai\Admin\pbs-inspect.ps1 -Destination C:\Temp\admin\ -ToSession $s3
+Invoke-Command -Session $s3 { powershell -ExecutionPolicy Bypass -File C:\Temp\admin\pbs-inspect.ps1 }
+Copy-Item C:\Temp\pbs-inspect.txt -Destination C:\Code\Tyrimai\Admin\pbs-inspect_3001.txt -FromSession $s3
+# tas pats su $s -> pbs-inspect_2001.txt
+```
+
+## 9. Shooting Range 1.7.0-beta3: tracking profilių testas
+
+**Tyrimo planas, protokolas, parametrų keitimas ir rezultatai: [`tyrimas-tracking-profiliai.md`](tyrimas-tracking-profiliai.md).** Čia tik VM komandos.
+
+**Svarbu:** jų JSON yra jų laboratorijos tinklo nustatymai (`mode 1`, multicast `225.0.0.222`, dongle `192.168.1.199`), o dėtuvių sekikliai išjungti. Įkėlus tiesiai, **mūsų ginklas neprisijungs**. Todėl failas sujungiamas: mūsų `network`, MAC ir sekikliai, jų profiliai (`tools/qbt_config.py`).
+
+Naujas build'as diegiamas **atskirame aplanke** `C:\experiences\QB_ShootingRange_1.7.0-beta3\`, dabartinis V4 nekeičiamas. Paleidžiamas per `Start-AsMaia` (stoties agentas jo nemato, `metadata.json` nereikia).
+
+### 9.1 Paruošimas (vieną kartą)
+
+0. **[GUI] Proxmox snapshot** maia-2001.
+
+1. **[PC]** Dabartinio V4 konfigūracija ir vietos patikrinimas:
+```powershell
+Invoke-Command -Session $s { Get-PSDrive C | Select-Object Used, Free }      # reikia ~5 GB laisvos vietos
+Copy-Item C:\experiences\VRShootingRange-V4\installed_game\ShootingRange\QBTechnologies\QBTSavedData.json -Destination C:\Code\Tyrimai\ShootingRange\data\game\qbt_v4_stotis.json -FromSession $s
+```
+
+2. **[PC]** Sujungti konfigūraciją (patikrinti išvestį: network turi būti mūsų `239.0.0.222`, HK416 sekiklis su profiliu `HK416 Static`):
+```powershell
+cd C:\Code\Tyrimai
+python tools\qbt_config.py diff ShootingRange\data\game\qbt_v4_stotis.json ShootingRange\data\game\QBTSavedData.json
+python tools\qbt_config.py merge ShootingRange\data\game\qbt_v4_stotis.json ShootingRange\data\game\QBTSavedData.json ShootingRange\data\game\QBTSavedData_170b3_2001.json
+```
+
+3. **[PC]** Build'as į vieną ZIP, nukopijuoti ir patikrinti SHA256 (dideli failai per WinRM gali nusikopijuoti nepilnai):
+```powershell
+tar -a -cf C:\Temp\sr170b3.zip -C "C:\Code\Tyrimai\ShootingRange\data\game\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3" .
+(Get-FileHash C:\Temp\sr170b3.zip).Hash
+Copy-Item C:\Temp\sr170b3.zip -Destination C:\Temp\ -ToSession $s
+Invoke-Command -Session $s { (Get-FileHash C:\Temp\sr170b3.zip).Hash }     # turi sutapti su viršutiniu
+```
+
+4. **[PC]** Išpakuoti VM'e ir įdėti sujungtą konfigūraciją:
+```powershell
+Invoke-Command -Session $s {
+  $d = "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3"
+  New-Item -ItemType Directory -Force "$d\QBTechnologies" | Out-Null
+  tar -xf C:\Temp\sr170b3.zip -C $d
+  Get-ChildItem $d | Select-Object Name
+}
+Copy-Item C:\Code\Tyrimai\ShootingRange\data\game\QBTSavedData_170b3_2001.json -Destination C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3\QBTechnologies\QBTSavedData.json -ToSession $s
+```
+
+### 9.2 Paleidimas
+
+5. **[PC]** PBS jau veikia ir akiniai prijungti (5 skyrius). Senas V4 **nepaleistas**. Paleisti naują:
+```powershell
+Invoke-Command -Session $s { Get-Process "QBTechnologies-ShootingRange" -EA SilentlyContinue | Stop-Process -Force }   # jei veikia senas V4
+Invoke-Command -Session $s { Start-AsMaia "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange.exe" "RunV4b3" }
+Invoke-Command -Session $s { Get-Process "QBTechnologies-ShootingRange" | Select-Object Id, Path }
+```
+
+6. **[PC]** Patikrinti, kad žaidimas naudoja mūsų konfigūraciją (ne sukūrė naują kitur) ir ginklas prisijungė:
+```powershell
+Invoke-Command -Session $s { Get-Content C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3\QBTechnologies\QBTSavedData.json | Select-String "ipMulticastAddress|recordTracking" }
+Invoke-Command -Session $s { Get-ChildItem C:\experiences\QB_ShootingRange_1.7.0-beta3, C:\Users\Maia\AppData\LocalLow -Recurse -Filter QBTSavedData.json -EA SilentlyContinue | Select-Object FullName, LastWriteTime }
+```
+Ginklas: akiniuose šautuvas turi judėti ir šaudyti. Jei ne, `pktmon` patikrinimas (6 skyrius) ir `network` laukai.
+
+### 9.3 Testas ir parametrų keitimas
+
+Protokolas (vienam profiliui ~1,5 min.) ir pojūčių lentelė: `tyrimas-tracking-profiliai.md` 5.2–5.3. Savų profilių pridėjimas (žaidimas sustabdytas, konfigūracija parsisiunčiama, `qbt_config.py add-profile`, įkeliama atgal):
+
+```powershell
+Invoke-Command -Session $s { Get-Process "QBTechnologies-ShootingRange" -EA SilentlyContinue | Stop-Process -Force }
+$cfg = "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3\QBTechnologies\QBTSavedData.json"
+Copy-Item $cfg -Destination C:\Code\Tyrimai\ShootingRange\data\game\qbt_170b3_vm.json -FromSession $s
+python C:\Code\Tyrimai\tools\qbt_config.py add-profile C:\Code\Tyrimai\ShootingRange\data\game\qbt_170b3_vm.json --from "HK416 B4 DZ 2" --name "LT1 DZ1.0" --set "Steady Aim.deadZoneAngle=1.0"
+Copy-Item C:\Code\Tyrimai\ShootingRange\data\game\qbt_170b3_vm.json -Destination $cfg -ToSession $s
+Invoke-Command -Session $s { Start-AsMaia "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange.exe" "RunV4b3" }
+```
+
+### 9.3a Duomenų rinkimo sesija (visi profiliai iš eilės)
+
+Skriptas `Admin/sr-session.ps1`: vienas `start` = vienas profilis = aplankas `C:\Temp\sr\<laikas>_<profilis>\` (tracking, Player.log, JSON, gun, info.json). Kitas `start` ankstesnę sesiją užbaigia ir išsaugoja pats. Parametrai ir naudingi `-Set` laukai: `tyrimas-tracking-profiliai.md` 5.1a.
+
+```powershell
+# [PC] vieną kartą (ir po kiekvieno skripto pakeitimo)
+Copy-Item C:\Code\Tyrimai\Admin\sr-session.ps1, C:\Code\Tyrimai\Admin\gun-capture.ps1 -Destination C:\Temp\admin\ -ToSession $s
+
+# [VM] Enter-PSSession $s; cd C:\Temp\admin
+# [GUI] akiniuose pradėti įrašymą (ilgas paspaudimas ant kameros mygtuko); pbs-inspect.ps1 vieną kartą
+.\sr-session.ps1                       # profilių sąrašas su numeriais
+.\sr-session.ps1 start -P 1            # protokolas (5.2), pirmas pavienis šūvis po 5 s ramybės
+.\sr-session.ps1 start -P 2            # ankstesnė išsaugoma; patikrinti: „Užsidarė švelniai“, tracking „su summary“
+# ... kiti profiliai ...
+.\sr-session.ps1 stop
+# [GUI] akiniuose sustabdyti įrašymą; video per USB į data\video\akiniai
+```
+
+C etapas (bandymas 4, tvarka ir aklas bandymas: `tyrimas-tracking-profiliai.md` 5 skyrius). Po kiekvienos sesijos, prieš kitą `start`, įrašyti pojūčius:
+
+```powershell
+# [VM] (Enter-PSSession $s; cd C:\Temp\admin), ginklo baterija įkrauta, akinių įrašymas paleistas
+.\sr-session.ps1 start -P 14                                       # C1 LT5
+.\sr-session.ps1 mark -Note "C1 ramybe=_ velavimas=_ atatranka=_"
+.\sr-session.ps1 start -P 11                                       # C2 LT2
+# toliau tas pats: -P 11, 14, 14, 11 (C3..C6), po kiekvieno mark; jei lieka laiko -P 13 (LT4)
+.\sr-session.ps1 stop
+```
+
+### 9.4 Parsisiuntimas ir analizė
+
+```powershell
+# [PC] sr-session aplankai -> data\sr_sessions\; TrackingRecordings iš naujo diegimo -> data\sr_tracking\v170b3\ (atsarginė kopija)
+& C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s -V4 "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3" -TrackingSub v170b3 -List
+& C:\Code\Tyrimai\Admin\fetch-data.ps1 -Session $s -V4 "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3" -TrackingSub v170b3
+
+# [PC] Profilių palyginimas
+cd C:\Code\Tyrimai\computerVision
+python profiles.py ..\ShootingRange\data\sr_tracking\v170b3 out\profiliai_170b3
+```
+Rezultatai: `out\profiliai_170b3\profiliai_suvestine.csv` (mediana per profilį) ir `profiliai_irasai.csv` (kiekvienas įrašas). Kiekvieno įrašo profilis nuskaitomas iš `_summary.txt`, todėl žymių nereikia.
+
+### 9.5 Grąžinimas
+
+```powershell
+# [PC] Sustabdyti naują build'ą; senas V4 nepakeistas ir paleidžiamas kaip anksčiau (4 skyrius)
+Invoke-Command -Session $s { Stop-ScheduledTask -TaskName "RunV4b3"; Get-Process "QBTechnologies-ShootingRange" -EA SilentlyContinue | Stop-Process -Force; Unregister-ScheduledTask -TaskName "RunV4b3" -Confirm:$false }
+```
+
+### 9.6 Kasdienis paleidimas per .exe: Raw pagal nutylėjimą (2026-12-03 sprendimas)
+
+Žaidimas paleidžiamas skaito `<ExeDir>\QBTechnologies\QBTSavedData.json`; kas ten įrašyta, tas ir naudojama (Settings → Save rašo į tą patį failą). Vykdyti, kai žaidimas **išjungtas**.
+
+```powershell
+# [VM] HK416 profilis = Raw, Record Tracking išjungtas; lieka tik Raw ir LT5 (atsarginė kopija .bak-<laikas>)
+Invoke-Command -Session $s {
+  $cfg = "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3\QBTechnologies\QBTSavedData.json"
+  if (Get-Process "QBTechnologies-ShootingRange" -EA SilentlyContinue) { throw "Pirma uždaryk žaidimą" }
+  Copy-Item $cfg "$cfg.bak-$(Get-Date -f yyyyMMdd-HHmm)"
+  $j = Get-Content $cfg -Raw -Encoding UTF8 | ConvertFrom-Json
+  ($j.shared.pico.trackers | Where-Object name -eq "HK416").profile = "Raw"
+  $j.shared.pico.recordTracking = $false
+  $j.shared.pico.profiles = @($j.shared.pico.profiles | Where-Object { $_.name -in "Raw", "LT5 Drift 1.5" })
+  [IO.File]::WriteAllText($cfg, ($j | ConvertTo-Json -Depth 30), (New-Object Text.UTF8Encoding $false))
+  $p = (Get-Content $cfg -Raw -Encoding UTF8 | ConvertFrom-Json).shared.pico
+  "HK416: $(($p.trackers | Where-Object name -eq 'HK416').profile); recordTracking: $($p.recordTracking); profiliai: $($p.profiles.name -join ' | ')"
+}
+
+# [VM] Grąžinti visus profilius (paskutinė atsarginė kopija)
+Invoke-Command -Session $s {
+  $cfg = "C:\experiences\QB_ShootingRange_1.7.0-beta3\QBTechnologies-ShootingRange_1.7.0-beta3\QBTechnologies\QBTSavedData.json"
+  $bak = Get-ChildItem "$cfg.bak-*" | Sort-Object LastWriteTime | Select-Object -Last 1
+  Copy-Item $bak.FullName $cfg -Force; "Grąžinta: $($bak.Name)"
+}
+```
+```powershell
+# [VM] Kokį profilį žaidimas iš tikrųjų įkėlė (Player.log "Loaded settings", rašoma ~3 s po paleidimo)
+Invoke-Command -Session $s {
+  $log = Get-ChildItem C:\Users\Maia\AppData\LocalLow -Recurse -Filter Player.log -EA SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
+  $t = Get-Content $log.FullName
+  $i = ($t | Select-String 'Loaded settings' | Select-Object -Last 1).LineNumber
+  "Player.log: $($log.LastWriteTime)"
+  if ($i) { $t[$i..($t.Count - 1)] | Select-String '"recordTracking"|"profile"' | Select-Object -First 2 | ForEach-Object { $_.Line.Trim() } }
+  else { "Dar neįkelta (žaidimas ką tik paleistas?)" }
+}
+```
+[GUI] Arba žaidime: Settings → **Pico** (HK416 sekiklio profilis).
+
+Po sutrumpinimo `sr-session.ps1` numeriai keičiasi: `-P 1` = Raw, `-P 2` = LT5 (arba rašyti vardą: `-P Raw`). `sr-session.ps1 start` vėl įjungia Record Tracking tai sesijai; po jos paleidus per .exe įrašymas liks įjungtas, kol nepaleisi šio bloko vėl (arba `-NoRecord`).

@@ -69,6 +69,15 @@ Palyginta su V4 `TrackingRecordings` `firing` stulpeliu (sulygiuotu pagal žybsn
 
 Išvada: V4 iššauna **anksčiau**, nei ateina 105 B paketas, vadinasi, žaidimas reaguoja į ankstesnį ginklo pranešimą (tikėtina gaiduko paspaudimas tarp telemetrijos ar įvykių paketų). 105 B paketas yra ginklo ataskaita apie šūvį, ne gaiduko momentas. Tiksliam laikui naudoti V4 `firing` arba surasti gaiduko paketą (žr. 3 klausimą).
 
+## Ginklo serial žurnalas (2026-12-03)
+
+Ginklas: ESP32-S3, programinė įranga `ESPPOUM` 1.0.3 (sukompiliuota 2026-12-01), žurnalas per USB (native USB console). Radiniai:
+
+- **Ryšys:** ESP-NOW į QB dongle (`Mode=4`, kanalas 1, prievadas 5005), WiFi paslaugos išjungtos. Žaidime reikia dongle tinklo (`mode 1`, `QB-Dongle-D7EA75.local`), todėl `sr-session.ps1` tinklą kopijuoja iš V4.
+- **Baterija ir užsiblokavimas:** veikiant motorui, įtampa krito 10,2 → 9,6 → 8,9 → 6,0 V. `SecurityManager` keitė būseną 1 → 2 → 4 → 3, o `MotorController` perėjo į `HARD FAULT ... locked` ir liko užrakintas iki perkrovimo, nors įtampa grįžo į 10,1 V. Dėl to ginklas „kartais veikia, kartais ne“. Po paleidimo įtampa ramybėje buvo 10,24 V (jei baterija 3S LiPo, tai beveik tuščia). Prieš sesiją ginklą pilnai įkrauti ir žurnale tikrinti `INIT: Resting Voltage`.
+- **18:20 tas pats su pakeista baterija:** apkrovoje 6,61 V → `HARD FAULT Reason: 2`; po perkrovimo ramybėje tik 9,40 V, `SecurityManager` iškart 0 → 2, ir `HARD FAULT` kartojasi kas 2 s dar prieš šūvį. Kartu kas 100 ms `Selector: Physical mode change -> 1` ir `Mode change ... deferred` (tikėtina, kad dėl užrakinto motoro). ESP-NOW tvarkoje (`receiver locked ... channel 6`). Išvada: baterija išsikrovusi; ~9,4 V ramybėje jau per mažai.
+- **Hall jutiklis #5 (`REARMING_B`, adresas 0x35) neatsako:** užtaiso rankenos jutiklis išjungtas, šaudmenų režimas iki perkrovimo Realistic → Arcade. Aparatinė problema, pranešti gamintojui.
+
 ## Atviri klausimai
 
 1. Dėtuvės keitimas: kaip atrodo šoviniai ir kiti laukai (`reload` įvykis dekoderyje aptinka šovinių padidėjimą).

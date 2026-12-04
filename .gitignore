@@ -19,7 +19,8 @@ computerVision/out/
 *credential*
 config.yaml
 
-# Python
+# Python / Jupyter
+.ipynb_checkpoints/
 __pycache__/
 *.pyc
 .venv/
